@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products | Sterling Multi Technologies</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #333;
+        background: #fff;
+      }
+      /* ===== Main Page ===== */
+      .products-page {
+        padding: 35px 12px 70px;
+      }
+
+      .page-title {
+        margin-bottom: 40px;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111;
+      }
+
+      /* ===== Sidebar ===== */
+      .side-heading {
+        position: relative;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #111;
+      }
+
+      .side-heading::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 30px;
+        height: 3px;
+        background: #ddd;
+      }
+
+      .side-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .side-list li {
+        border-bottom: 1px solid #ececec;
+      }
+
+      .side-list a {
+        display: block;
+        padding: 10px 0;
+        font-size: 0.94rem;
+        color: #0066cc;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .side-list a:hover,
+      .side-list a.active {
+        padding-left: 8px;
+        color: #f49300;
+      }
+
+      .side-list a.active {
+        font-weight: 700;
+      }
+
+      /* ===== Section Heading ===== */
+      .title-line {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin: 6px 0 35px;
+      }
+
+      .title-line::before,
+      .title-line::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: #e3e3e3;
+      }
+
+      .title-line span {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #111;
+        white-space: nowrap;
+      }
+
+      #all-products {
+        margin-top: 50px;
+        scroll-margin-top: 100px;
+      }
+
+      #category-details {
+        scroll-margin-top: 100px;
+      }
+
+      /* ===== Category Grid ===== */
+      .cat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        text-decoration: none;
+        color: #111;
+        cursor: pointer;
+      }
+
+      .cat-img {
+        width: 100%;
+        max-width: 115px;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: 0.35s;
+      }
+
+      .cat-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .cat-item span {
+        margin-top: 14px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0.3px;
+        transition: 0.3s;
+      }
+
+      .cat-item:hover .cat-img {
+        transform: translateY(-6px) scale(1.05);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .cat-item:hover span {
+        color: #0066cc;
+      }
+
+      .category-grid .cat-col {
+        margin-bottom: 15px;
+      }
+
+      @media (min-width: 1200px) {
+        .category-grid .cat-col {
+          width: 14.2857%;
+        }
+      }
+
+      /* ===== Category Details ===== */
+      .category-details {
+        margin-bottom: -25px;
+        padding: 12px;
+        background: #f8faff;
+        border: 1px solid #e8eef7;
+        border-radius: 10px;
+      }
+
+      .category-detail-content {
+        padding: 0px 8px;
+      }
+
+      .category-detail-content h2 {
+        margin-bottom: 8px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #0066cc;
+      }
+
+      .category-detail-content p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #111;
+      }
+
+      .btn-all-products {
+        display: inline-block;
+        padding: 11px 25px;
+        border: 0;
+        border-radius: 4px;
+        background: #0066cc;
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .btn-all-products:hover {
+        background: #004fa3;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 102, 204, 0.25);
+      }
+
+      /* ===== Product Grid ===== */
+      .prod-item {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        color: #111;
+      }
+
+      .prod-img {
+        aspect-ratio: 1;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        transition: 0.35s;
+      }
+
+      .prod-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+      }
+      /* 
+      .prod-item:hover .prod-img {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .prod-item:hover .prod-img img {
+        transform: scale(1.1);
+      } */
+
+      .prod-item h6 {
+        margin-top: 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.5;
+        transition: 0.3s;
+      }
+
+      .prod-item:hover h6 {
+        color: #0066cc;
+      }
+
+      /* ===== Animation ===== */
+      .prod-enter-active {
+        transition: all 0.45s ease;
+      }
+
+      .prod-enter-from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      .prod-leave-active {
+        transition: all 0.2s ease;
+      }
+
+      .prod-leave-to {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== Load More ===== */
+      .btn-load {
+        margin: 40px 0 10px;
+        padding: 11px 34px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #fff;
+        background: #0066cc;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-load:hover {
+        background: #004fa3;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 102, 204, 0.3);
+      }
+
+      .btn-load:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+
+      /* ===== Pagination ===== */
+      .pagination-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 45px;
+      }
+
+      .page-btn {
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #0066cc;
+        background: #fff;
+        border: 2px solid #0066cc;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .page-btn:hover:not(:disabled),
+      .page-btn.active {
+        color: #fff;
+        background: #0066cc;
+        transform: translateY(-3px);
+      }
+
+      .page-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .page-dots {
+        padding: 0 4px;
+        color: #888;
+      }
+
+      .empty-text {
+        padding: 30px 0;
+        text-align: center;
+        color: #888;
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 991px) {
+        .products-page {
+          padding-top: 25px;
+        }
+
+        .page-title {
+          margin-bottom: 25px;
+        }
+
+        .title-line span {
+          font-size: 1.1rem;
+        }
+
+        .title-line {
+          gap: 14px;
+        }
+
+        .category-detail-img {
+          height: 280px;
+        }
+
+        .category-detail-content {
+          padding: 15px 0;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .category-details {
+          padding: 15px;
+        }
+
+        .category-detail-img {
+          height: 220px;
+        }
+
+        .category-detail-content h2 {
+          font-size: 1.35rem;
+        }
+
+        .cat-img {
+          max-width: 95px;
+        }
+
+        .cat-item span {
+          font-size: 0.65rem;
+        }
+
+        .title-line span {
+          font-size: 0.95rem;
+        }
+
+        .nav-social {
+          gap: 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* PRODUCT DETAILS PAGE */
+
+      .product-details-page {
+        background: #fff;
+        padding: 35px 0 80px;
+        color: #252d3a;
+      }
+
+      .product-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 35px;
+        font-size: 14px;
+        color: #777;
+      }
+
+      .product-breadcrumb a {
+        color: #174a78;
+        text-decoration: none;
+      }
+
+      .product-breadcrumb a:hover {
+        color: #e6a323;
+      }
+
+      .product-breadcrumb i {
+        font-size: 11px;
+      }
+
+      .product-main {
+        align-items: flex-start;
+      }
+
+      /* Gallery */
+
+      .product-gallery {
+        position: sticky;
+        top: 30px;
+      }
+
+      .main-product-image {
+        background: #f6f8fb;
+        border: 1px solid #e9edf2;
+        border-radius: 12px;
+        height: 470px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        overflow: hidden;
+      }
+
+      .main-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.4s ease;
+      }
+
+      .main-product-image:hover img {
+        transform: scale(1.05);
+      }
+
+      .product-thumbnails {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+
+      .thumbnail-item {
+        width: 85px;
+        height: 85px;
+        padding: 7px;
+        background: #fff;
+        border: 1px solid #e2e6eb;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .thumbnail-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .thumbnail-item.active,
+      .thumbnail-item:hover {
+        border-color: #174a78;
+        box-shadow: 0 3px 12px rgba(23, 74, 120, 0.12);
+      }
+
+      /* Product Information */
+
+      .product-information {
+        padding: 10px 0;
+      }
+
+      .product-category {
+        display: inline-block;
+        color: #174a78;
+        background: #eaf2fa;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 18px;
+      }
+
+      .product-information h1 {
+        font-size: 34px;
+        line-height: 1.3;
+        font-weight: 700;
+        color: #172b43;
+        margin-bottom: 20px;
+      }
+
+      .product-divider {
+        width: 65px;
+        height: 4px;
+        background: #e5a323;
+        border-radius: 5px;
+        margin-bottom: 25px;
+      }
+
+      .overview-title {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .product-description {
+        font-size: 15px;
+        line-height: 1.9;
+        color: #687384;
+        text-align: justify;
+      }
+
+      .product-action {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .btn-inquiry {
+        background: #174a78;
+        color: #fff;
+        border: 1px solid #174a78;
+        padding: 13px 24px;
+        font-weight: 600;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      .btn-inquiry:hover {
+        background: #e5a323;
+        border-color: #e5a323;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .product-meta {
+        border-top: 1px solid #e9edf2;
+        margin-top: 30px;
+        padding-top: 20px;
+      }
+
+      .product-meta p {
+        font-size: 14px;
+        color: #687384;
+        margin-bottom: 10px;
+      }
+
+      /* Product Description Section */
+
+      .product-content-section {
+        margin-top: 65px;
+        border: 1px solid #e9edf2;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .product-tabs {
+        background: #f7f9fb;
+        padding: 0 20px;
+      }
+
+      .product-tabs .nav-link {
+        color: #526174;
+        font-weight: 600;
+        padding: 17px 25px;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+      }
+
+      .product-tabs .nav-link.active {
+        color: #174a78;
+        background: #fff;
+        border-bottom-color: #e5a323;
+      }
+
+      .product-tab-content {
+        padding: 30px;
+      }
+
+      .product-tab-content h3,
+      .product-tab-content h4 {
+        color: #172b43;
+        font-weight: 700;
+      }
+
+      .product-tab-content p {
+        color: #687384;
+        line-height: 1.9;
+      }
+
+      .feature-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .feature-list li {
+        padding: 9px 0;
+        color: #566274;
+      }
+
+      .feature-list i {
+        color: #1c9b70;
+        margin-right: 10px;
+      }
+
+      .specification-table th {
+        width: 35%;
+        background: #f7f9fb;
+        color: #26384d;
+      }
+
+      .specification-table td {
+        color: #687384;
+      }
+
+      /* Inquiry Section */
+
+      .product-inquiry-section {
+        margin-top: 50px;
+        padding: 35px;
+        background: #f2f6fa;
+        border-left: 5px solid #e5a323;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .product-inquiry-section span {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #174a78;
+      }
+
+      .product-inquiry-section h3 {
+        font-weight: 700;
+        margin: 8px 0;
+        color: #172b43;
+      }
+
+      .product-inquiry-section p {
+        color: #687384;
+        margin: 0;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 991px) {
+        .main-product-image {
+          height: 400px;
+        }
+
+        .product-information h1 {
+          font-size: 29px;
+        }
+
+        .product-gallery {
+          position: static;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .product-details-page {
+          padding: 22px 0 50px;
+        }
+
+        .product-breadcrumb {
+          margin-bottom: 22px;
+          font-size: 12px;
+        }
+
+        .main-product-image {
+          height: 300px;
+          padding: 20px;
+        }
+
+        .product-information h1 {
+          font-size: 25px;
+        }
+
+        .product-action {
+          flex-direction: column;
+        }
+
+        .product-action .btn {
+          width: 100%;
+        }
+
+        .product-tab-content {
+          padding: 20px 15px;
+        }
+
+        .product-inquiry-section {
+          padding: 25px 20px;
+        }
+      }
+      /* ===== Footer Section ===== */
+.footer-widgets {
+  background: #172536;
+  color: #cbd3dc;
+  padding: 55px 0 45px;
+  width: 100%;
+}
+
+.footer-widgets .row {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Footer Columns */
+.footer-widgets .widget {
+  padding: 0 25px;
+  margin-bottom: 20px;
+}
+
+/* Footer Heading */
+.footer-widgets h3 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 22px;
+  position: relative;
+  padding-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.footer-widgets h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 45px;
+  height: 3px;
+  background: #e6a800;
+  transition: width 0.3s ease;
+}
+
+.footer-widgets .widget:hover h3::after {
+  width: 70px;
+}
+
+/* Footer Text */
+.footer-widgets .textwidget {
+  color: #cbd3dc;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.footer-widgets p {
+  color: #cbd3dc;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 0;
+}
+
+/* Footer Links */
+.footer-widgets a {
+  color: #cbd3dc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-widgets a:hover {
+  color: #e6a800;
+  padding-left: 5px;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .footer-widgets {
+    padding: 45px 0 30px;
+  }
+
+  .footer-widgets .widget {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-widgets .row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer-widgets .widget {
+    width: 100%;
+    padding: 0 15px;
+    margin-bottom: 30px;
+  }
+
+  .footer-widgets h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-widgets {
+    padding: 35px 0 20px;
+  }
+
+  .footer-widgets .textwidget,
+  .footer-widgets p {
+    font-size: 13px;
+  }
+}
+
+/* ===== Copyright Area ===== */
+.copyright-area {
+  background: #101c2a;
+  color: #cbd3dc;
+  padding: 18px 0;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.copyright-area .row {
+  min-height: 35px;
+}
+
+.copyright-area strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.copyright-right {
+  color: #e6a800;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.copyright-right:hover {
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .copyright-area {
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .copyright-right {
+    text-align: center !important;
+    margin-top: 5px;
+  }
+}
+
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+      <!-- ===== Navbar ===== -->
+ <div id="navbar"></div>
+
+      <!-- ===== Products Page ===== -->
+      <main class="container products-page">
+        <h1 class="page-title">PRODUCTS</h1>
+
+        <div class="row g-4">
+          <!-- ===== Sidebar ===== -->
+          <aside class="col-12 col-lg-3">
+            <h5 class="side-heading">PRODUCT CATEGORIES</h5>
+
+            <ul class="side-list">
+              <li>
+                <a
+                  href="#"
+                  :class="{ active: activeCat === 'All' }"
+                  @click.prevent="selectCat('All')"
+                >
+                  <i class="bi bi-grid me-2"></i>
+                  All Products
+                </a>
+              </li>
+
+              <li v-for="cat in sidebarCats" :key="cat">
+                <a
+                  href="#"
+                  :class="{ active: activeCat === cat }"
+                  @click.prevent="selectCat(cat)"
+                >
+                  {{ cat }}
+                </a>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- ===== Main Content ===== -->
+          <section class="col-12 col-lg-9">
+            <!-- ==================================
+             ALL CATEGORY ICONS
+        =================================== -->
+
+            <!-- ==================================
+             SINGLE CATEGORY DETAILS
+        =================================== -->
+
+            <div
+              v-if="!showCategoryGrid && selectedCategory"
+              id="category-details"
+              class="category-details"
+            >
+              <!-- Category Information -->
+
+              <div class="category-detail-content">
+                <h2>{{ selectedCategory.title }}</h2>
+
+                <p>{{ selectedCategory.description }}</p>
+              </div>
+            </div>
+
+            <!-- ==================================
+             PRODUCT LIST
+        =================================== -->
+
+            <div class="title-line" id="all-products">
+              <span>
+                {{ activeCat === 'All' ? 'ALL PRODUCTS' :
+                activeCat.toUpperCase() + ' PRODUCTS' }}
+              </span>
+            </div>
+
+            <transition-group
+              name="prod"
+              tag="div"
+              class="row g-3 product-grid"
+            >
+              <div
+                class="col-6 col-md-3"
+                v-for="p in shownProducts"
+                :key="p.id"
+              >
+               <a
+  href="#"
+  class="prod-item"
+  @click.prevent="openProduct(p)"
+>
+  <div class="prod-img">
+    <img
+      :src="p.image"
+      :alt="p.title"
+      class="product-image"
+      @error="onImgError"
+    />
+  </div>
+
+  <h6>{{ p.title }}</h6>
+</a>
+              </div>
+            </transition-group>
+
+            <!-- No Products -->
+            <p v-if="!shownProducts.length" class="empty-text">
+              No products found in this category.
+            </p>
+
+            <!-- ==================================
+             LOAD MORE
+        =================================== -->
+
+            <div class="text-center" v-if="hasMore">
+              <button class="btn-load" :disabled="loading" @click="loadMore">
+                <span v-if="!loading"> LOAD MORE </span>
+
+                <span v-else>
+                  <span class="spinner-border spinner-border-sm"></span>
+                  LOADING...
+                </span>
+              </button>
+            </div>
+
+            <!-- ==================================
+             PAGINATION
+        =================================== -->
+
+            <nav
+              class="pagination-wrap"
+              v-if="totalPages > 1"
+              aria-label="Product pages"
+            >
+              <button
+                class="page-btn"
+                :disabled="page === 1"
+                @click="goPage(page - 1)"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <template v-for="(n, i) in pageList" :key="i">
+                <span v-if="n === '...'" class="page-dots"> … </span>
+
+                <button
+                  v-else
+                  class="page-btn"
+                  :class="{ active: n === page }"
+                  @click="goPage(n)"
+                >
+                  {{ n }}
+                </button>
+              </template>
+
+              <button
+                class="page-btn"
+                :disabled="page === totalPages"
+                @click="goPage(page + 1)"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </nav>
+          </section>
+
+        </div>
+      </main>
+
+<!-- DYNAMIC PRODUCT DETAILS MODAL -->
+<div
+  class="modal fade"
+  id="productDetailsModal"
+  tabindex="-1"
+  aria-hidden="true"
+  aria-labelledby="productDetailsModalLabel"
+>
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+
+    <div class="modal-content" v-if="selectedProduct">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="productDetailsModalLabel">
+          {{ selectedProduct.title }}
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- Product Image -->
+          <div class="col-md-5">
+
+            <div class="modal-product-image">
+              <img
+                :src="selectedProduct.image"
+                :alt="selectedProduct.title"
+                class="img-fluid"
+                @error="onImgError"
+              />
+            </div>
+
+          </div>
+
+          <!-- Product Details -->
+          <div class="col-md-7">
+
+            <span class="badge bg-primary mb-3">
+              {{ selectedProduct.category }}
+            </span>
+
+            <h3 class="fw-bold">
+              {{ selectedProduct.title }}
+            </h3>
+
+            <hr />
+
+            <h5>Product Overview</h5>
+
+            <p class="text-muted">
+              {{ selectedProduct.description || 'Product information will be updated soon.' }}
+            </p>
+
+            <h5 class="mt-4">Key Features</h5>
+
+            <ul class="product-features">
+              <li
+                v-for="(feature, index) in selectedProduct.features || []"
+                :key="index"
+              >
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                {{ feature }}
+              </li>
+            </ul>
+
+            <h5 class="mt-4">Technical Specifications</h5>
+
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr
+                    v-for="(spec, index) in selectedProduct.specifications || []"
+                    :key="index"
+                  >
+                    <th>{{ spec.label }}</th>
+                    <td>{{ spec.value }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <a
+              href="/contact-us/"
+              class="btn btn-primary mt-3"
+              data-bs-dismiss="modal"
+            >
+              Request for Inquiry
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+
+    <script>
+      const { createApp, ref, computed, watch, onMounted, nextTick } = Vue;
+
+      createApp({
+        setup() {
+          /* ==================================
+       SETTINGS
+    =================================== */
+
+          const perPage = 30;
+          const firstShow = 20;
+          const step = 12;
+
+          const activeCat = ref("All");
+          const page = ref(1);
+          const visible = ref(firstShow);
+          const loading = ref(false);
+
+          const dir = "./assets/images/";
+          const pdir = "./assets/images/";
+
+          /* ==================================
+       CATEGORY DATA
+    =================================== */
+
+          const categories = ref([
+            {
+              name: "Aerospace",
+              title: "AEROSPACE",
+              description:
+                "We offer a comprehensive range of aerospace solutions including testing and inspection equipment, avionics support tools, navigation systems, structural components, materials, and ground support equipment. Designed for use by aerospace manufacturers, research organizations, maintenance facilities, and defense contractors, our products support development, testing, and operational efficiency. All equipment is sourced from trusted suppliers and complies with stringent aerospace quality and regulatory standards. Whether supporting aircraft development, space research, or maintenance operations, our aerospace solutions are engineered for reliability, accuracy, and long-term performance in demanding and mission-critical environments.",
+            },
+            {
+              name: "Agriculture & Livestock",
+              title: "AGRICULTURE & LIVESTOCK",
+              description:
+                "Our Agriculture & Livestock Equipment delivers reliable solutions to support modern farming and animal husbandry practices. We offer a comprehensive range of products including farm machinery, irrigation systems, soil testing tools, greenhouse equipment, dairy and poultry equipment, feeding systems, and animal health care devices. Designed for efficiency, productivity, and sustainability, our equipment supports crop cultivation, livestock management, and farm operations. Suitable for small farms, commercial agriculture, and agribusinesses, all products are built to perform in demanding environments. Whether improving yields, managing resources, or ensuring animal well-being.",
+            },
+            {
+              name: "Aviation",
+              title: "AVIATION",
+              description:
+                "We offer high-quality products including ground support equipment, aircraft maintenance tools, inspection devices, navigation aids, communication systems, safety equipment, and training accessories. Designed for airports, airlines, maintenance repair organizations (MROs), flight schools, and aviation service providers, our equipment ensures operational readiness and compliance with aviation standards. Built for durability and precision, all products are selected from reputable manufacturers to perform in demanding aviation environments. Our aviation equipment solutions help enhance safety, efficiency, and performance across all areas of aviation operations.",
+            },
+            {
+              name: "Medical Equipment",
+              title: "MEDICAL EQUIPMENT",
+              description:
+                "Our Medical Equipment category offers a comprehensive range of reliable, high-quality products designed to support accurate diagnosis, effective treatment, and daily patient care across healthcare settings. From essential diagnostic tools like blood pressure monitors, pulse oximeters to advanced hospital equipment such as patient monitors, infusion pumps, suction machines, and ECG devices, we provide solutions you can trust. The category also includes mobility aids, hospital furniture, surgical instruments, sterilization equipment, and home-care devices to meet diverse clinical and personal needs. All products are sourced from reputable manufacturers and selected for durability, safety, and compliance with healthcare standards. Whether you are equipping a hospital, clinic, laboratory, or home-care environment, our medical equipment range is designed to enhance efficiency, comfort, and quality of care.",
+            },
+
+            {
+              name: "Laboratory",
+              title: "LABORATORY",
+              description:
+                "Our Laboratory & Laboratory Equipment features a complete selection of precision tools and instruments essential for accurate testing, analysis, and research. We offer high-quality equipment including microscopes, centrifuges, incubators, autoclaves, analyzers, water baths, and laboratory refrigerators, along with essential consumables and glassware such as test tubes, beakers, pipettes, and slides. Designed to support clinical diagnostics, research laboratories, educational institutions, and industrial applications, our products ensure reliability, accuracy, and consistent performance. All equipment is sourced from trusted manufacturers and meets recognized quality and safety standards",
+            },
+
+            {
+              name: "Biometric Identification",
+              title: "BIOMETRIC IDENTIFICATION",
+              description:
+                "We provide a wide range of Biometric devices including fingerprint scanners, facial recognition systems, iris scanners, access control terminals, and attendance management systems. Designed for use in offices, educational institutions, healthcare facilities, government organizations, and commercial spaces, these solutions enhance security while simplifying user authentication. Our biometric equipment delivers fast recognition, high accuracy, and reliable performance, even in high-traffic settings. Built with modern technology and robust design, all products meet industry standards for data protection and operational efficiency. Whether you need to manage access control, track attendance, strengthen security systems.",
+            },
+
+            {
+              name: "Forensic Science",
+              title: "FORENSIC SCIENCE",
+              description:
+                "Our Forensic Science provides specialized equipment and tools designed to support accurate evidence collection, analysis, and investigation. We offer a comprehensive range of forensic products including crime scene investigation kits, fingerprint analysis tools, forensic microscopes, DNA and toxicology testing equipment, evidence storage solutions, and laboratory instruments. These products are suitable for use by law enforcement agencies, forensic laboratories, research institutions, and academic organizations. Built for precision, reliability, and compliance with forensic standards, our equipment helps ensure the integrity and accuracy of investigative results.",
+            },
+
+            {
+              name: "Defense & Military",
+              title: "DEFENSE & MILITARY",
+              description:
+                "We offers a wide range of specialized equipment and solutions designed to meet the demanding requirements of security forces and defense organizations. We provide surveillance and monitoring systems, communication equipment, protective gear, tactical accessories, training tools, and field support equipment. Built to perform in challenging environments, our solutions emphasize durability, precision, and operational efficiency. All products are sourced from trusted manufacturers and safety standards. Suitable for military units, defense agencies, law enforcement, and security operations. Whether for training, field deployment, or infrastructure support and reliability in critical operations.",
+            },
+
+            {
+              name: "Hospital Automation",
+              title: "HOSPITAL AUTOMATION",
+              description:
+                "Our Hospital Automation offers smart, technology-driven solutions designed to improve operational efficiency, patient safety, and overall healthcare delivery. We provide a wide range of automated systems including hospital information systems (HIS), patient monitoring and PACS (Picture Archiving and Communication system), Laboratory and pharmacy automation, asset tracking, and access control solutions. These systems help streamline workflows, reduce manual errors, and enable real-time data access across departments. Designed for hospitals, clinics, and healthcare networks. All products developed to meet healthcare compliance standards, helping healthcare facilities deliver faster, safer, and more coordinated care.",
+            },
+
+            {
+              name: "Oil Refinery & Petrochemical",
+              title: "OIL REFINERY & PETROCHEMICAL",
+              description:
+                "Our Oil Refinery & Petrochemical Equipment delivers robust and reliable solutions for processing, refining, and chemical production operations. We offer a comprehensive range of equipment including pumps, valves, heat exchangers, pressure vessels, reactors, pipelines, control systems, and safety instruments. Designed to withstand extreme temperatures, pressures, and corrosive environments, our products ensure operational efficiency, safety, and long-term performance. Suitable for refineries, petrochemical plants, and industrial processing facilities, all equipment meets stringent industry and regulatory standards. Whether for new installations, upgrades, or maintenance.",
+            },
+
+            {
+              name: "Chemical and Raw Materials",
+              title: "CHEMICAL AND RAW MATERIALS",
+              description:
+                "Our Chemical & Raw Materials provides high-quality industrial chemicals and raw materials essential for manufacturing, research, and processing applications. We supply a wide range of products including industrial chemicals, specialty chemicals, solvents, reagents, polymers, and basic raw materials used across pharmaceuticals, construction, textiles, and chemical industries. Sourced from trusted producers, our materials meet strict quality, purity, and safety standards to ensure consistent performance. Designed to support large-scale production as well as specialized applications, our offerings help optimize processes and maintain product integrity.",
+            },
+
+            {
+              name: "Educational & Training",
+              title: "EDUCATIONAL & TRAINING",
+              description:
+                "Our Educational & Training Equipment offers a wide range of tools and systems designed to support effective learning, skill development, and professional training. We provide high-quality products including teaching aids, science and technical training kits, laboratory trainers, simulators, audio-visual equipment, smart classroom solutions, and vocational training tools. Suitable for schools, colleges, universities, training centers, and skill development institutes, our equipment helps create engaging and practical learning environments. All products are selected for durability, accuracy, and ease of use, supporting both theoretical instruction and hands-on training.",
+            },
+
+            {
+              name: "Industrial Machinery",
+              title: "INDUSTRIAL MACHINERY",
+              description:
+                "We offer a comprehensive range of high-performance machines and equipment designed to support efficient manufacturing and industrial operations. We provide reliable solutions including production machinery, material handling equipment, packaging machines, processing units, automation systems, and heavy-duty tools. Built for durability, precision, and continuous operation, our machinery is suitable for factories, workshops, and large-scale industrial facilities. All products are sourced from reputable manufacturers and comply with industry quality and safety standards. Our industrial machinery help improve productivity, reduce downtime, and ensure consistent operational performance across diverse industrial applications.",
+            },
+
+            {
+              name: "Turnkey Lab & Projects",
+              title: "TURNKEY LAB & PROJECTS",
+              description:
+                "Our Projects delivers complete, end-to-end solutions for laboratories and specialized facilities. We manage the entire project lifecycle, including planning, design, equipment supply, installation, testing, and commissioning. Our offerings cover clinical, research, educational, and industrial laboratories, as well as customized project requirements. With a focus on quality, compliance, and efficiency, we integrate advanced equipment, infrastructure, and workflow solutions tailored to client needs. From concept to completion, our turnkey lab and project solutions ensure timely execution, optimal functionality, and seamless operation, allowing clients to focus on research, diagnostics, and innovation.",
+            },
+            {
+              name: "Others",
+              title: "OTHERS",
+              description:
+                "Explore our wide range of specialized products and solutions across various industries. From advanced equipment and innovative technologies to essential tools and systems, we provide reliable solutions designed to meet diverse professional and operational requirements.",
+            },
+          ]);
+
+          /* ==================================
+       SIDEBAR CATEGORIES
+    =================================== */
+          const sidebarCats = ref([
+            "Aerospace",
+            "Agriculture & Livestock",
+            "Aviation",
+            "Biometric Identification",
+            "Chemical and Raw Materials",
+            "Defense & Military",
+            "Educational & Training",
+            "Forensic Science",
+            "Hospital Automation",
+            "Industrial Machinery",
+            "Laboratory",
+            "Medical Equipment",
+            "Oil Refinery & Petrochemical",
+            "Turnkey Lab & Projects",
+            "Others",
+          ]);
+          /* ==================================
+       SELECTED CATEGORY
+    =================================== */
+          const selectedCategory = computed(() => {
+            return (
+              categories.value.find((cat) => cat.name === activeCat.value) ||
+              null
+            );
+          });
+          /* ==================================
+       CATEGORY GRID VISIBILITY
+    =================================== */
+          const showCategoryGrid = computed(() => {
+            return activeCat.value === "All";
+          });
+          /* ==================================
+       PRODUCT DATA
+    ================================== */
+          const baseProducts = [
+            {
+              title: "Aerospace Simulation Software",
+              category: "Aerospace",
+              image:
+                "./assets/images/Aerospace/Arospaace-Simulator-Software-247x296.jpg",
+            },
+
+            {
+              title: "Communication Equipment",
+              category: "Aerospace",
+              image:
+                "./assets/images/Aerospace/Aerospace-Equipment-and-Software-Communication-Equipment-247x296.jpg",
+            },
+            {
+              title: "Cube Satellite",
+              category: "Aerospace",
+              image: "./assets/images/Aerospace/Cube-Satellite-247x296.jpg",
+            },
+            {
+              title: "Analyzer Equipment (LiveStock) EMP-300",
+              category: "Agriculture & Livestock",
+              image:
+                "./assets/images/Agriculture & Livestock/Analyzer-Equipment-LiveStock-EMP-300-247x296.jpg",
+            },
+            {
+              title: "Farming Equipment",
+              category: "Agriculture & Livestock",
+              image:
+                "./assets/images/Agriculture & Livestock/farming-equipment-247x296.jpg",
+            },
+            {
+              title: "Green House",
+              category: "Agriculture & Livestock",
+              image:
+                "./assets/images/Agriculture & Livestock/Green-House-247x296.jpg",
+            },
+            {
+              title: "Livestock Handling Equipment",
+              category: "Agriculture & Livestock",
+              image:
+                "./assets/images/Agriculture & Livestock/Livestock-Handling-Equipmen-247x296.jpg",
+            },
+            {
+              title: "Livestock Monitoring Systems",
+              category: "Agriculture & Livestock",
+              image:
+                "./assets/images/Agriculture & Livestock/Livestock-Monitoring-System-247x296.jpg",
+            },
+            {
+              title: "Veterinary Tools & Equipment",
+              category: "Agriculture & Livestock",
+              image:
+                "./assets/images/Agriculture & Livestock/Veterinary-Tools-247x296.jpg",
+            },
+            {
+              title: "Aircraft Rescue Firefighting Vehicle (ARFF)",
+              category: "Aviation",
+              image: "./assets/images/Aviation/arff-247x189.jpeg",
+            },
+            {
+              title: "Ground Handling Equipment",
+              category: "Aviation",
+              image:
+                "./assets/images/Aviation/Ground-Handling-Equipment-247x296.jpg",
+            },
+            {
+              title: "Instrument Landing System (ILS)",
+              category: "Aviation",
+              image: "./assets/images/Aviation/ILS-247x296.jpg",
+            },
+            {
+              title: "Verify Fingerprint Scanner",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/Biometric-Self-Verification-247x296.jpg",
+            },
+            {
+              title: "Facial Recognition Systems",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/Facial-Recognition-Systems-247x296.jpg",
+            },
+            {
+              title: "FK-4 Face-based Access Control Unit",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/FK-4-Face-based-Access-Cont-247x296.jpg",
+            },
+            {
+              title: "Iris Scanners",
+              category: "Biometric Identification",
+              image: "./assets/images/Biometric/Iris-Scanner-247x296.jpg",
+            },
+            {
+              title: "LIVE SCANNER Multibiometric Enrollment System",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/LIVE-SCANNER-Multibiometric-Enrollment-System-247x296.png",
+            },
+            {
+              title: "Mobile Fingerprint Enrollment and Express ID Check",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/Mobile-Fingerprint-Enrollme-247x296.jpg",
+            },
+            {
+              title: "PAPILLON AFIS Multibiometric Identification System",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/PAPILLON-AFIS-Multibiometri-247x296.jpg",
+            },
+            {
+              title: "PAPILLON DS-45 Fingerprint&Palmprint Scanner",
+              category: "Biometric Identification",
+              image: "./assets/images/Biometric/PAPILLON-DS-45-247x296.jpg",
+            },
+            {
+              title: "PAPILLON DS–30N Livescan Fingerprint Device",
+              category: "Biometric Identification",
+              image: "./assets/images/Biometric/PAPILLON-DS–30N-247x296.jpg",
+            },
+            {
+              title: "ZIRKON Iris-based Access Control Unit",
+              category: "Biometric Identification",
+              image:
+                "./assets/images/Biometric/ZIRKON-Iris-based-Access-Co-247x296.jpg",
+            },
+            {
+              title: "Kumanox",
+              category: "Chemical and Raw Materials",
+              image:
+                "./assets/images/Chemical & Raw Materials/Kumanox-247x296.jpg",
+            },
+            {
+              title: "Silicon Oil & Emulsion",
+              category: "Chemical and Raw Materials",
+              image:
+                "./assets/images/Chemical & Raw Materials/Silicone-Oil-and-Emulsion-247x296.jpg",
+            },
+            {
+              title: "Tamol",
+              category: "Chemical and Raw Materials",
+              image:
+                "./assets/images/Chemical & Raw Materials/Tomol-Chemical-and-Raw-Materials-247x296.jpg",
+            },
+            {
+              title: "TMTD",
+              category: "Chemical and Raw Materials",
+              image:
+                "./assets/images/Chemical & Raw Materials/TMTD-Chemical-and-Raw-Materials-247x296.jpeg",
+            },
+            {
+              title: "Zinc Oxide",
+              category: "Chemical and Raw Materials",
+              image:
+                "./assets/images/Chemical & Raw Materials/Zinc-Oxide-247x296.jpg",
+            },
+            {
+              title: "Air Ambulance",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Air-Ambulance-247x296.jpeg",
+            },
+            {
+              title: "Aircraft",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Air-Ambulance-247x296.jpg",
+            },
+            {
+              title: "Explosive Material (TNT, RDX, PETN)",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Explosive-Material-TNT-RDX-PETN-247x296.jpg",
+            },
+            {
+              title: "Life Support Ambulance",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Iveco-ambulance-delivery--247x296.jpg",
+            },
+            {
+              title: "Percussion cap and detonation cup",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Percussion-cap-and-detonation-cup-247x296.jpg",
+            },
+            {
+              title: "Propellant & Fuse",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Propellants-and-fuses-247x296.jpg",
+            },
+            {
+              title: "Test Equipment of Arms & ammunition",
+              category: "Defense & Military",
+              image:
+                "./assets/images/Defense & Military/Test-Equipment-of-Arms-am-247x296.jpg",
+            },
+            {
+              title: "E-Learning Tools & Software",
+              category: "Educational & Training",
+              image:
+                "./assets/images/Educational & Training/E-Learning-Tools-Software-247x296.jpg",
+            },
+            {
+              title: "Engineering Training Kits",
+              category: "Educational & Training",
+              image:
+                "./assets/images/Educational & Training/Engineering-Training-Kits-247x296.jpg",
+            },
+            {
+              title: "Science Lab Equipment",
+              category: "Educational & Training",
+              image:
+                "./assets/images/Educational & Training/Analyzer-Analytical-produ-247x296.jpg",
+            },
+            {
+              title: "ARSENAL Automated Ballistics Identification System",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/ARSENAL-Automated-Ballistic-247x296.jpg",
+            },
+            {
+              title: "BS-16 Universal Surface Scanner",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/BS-16-Universal-Surface-Sca-247x296.jpg",
+            },
+            {
+              title: "Crime-lite® AUTO",
+              category: "Forensic Science",
+              image: "./assets/images/Forensic Science/CrimeLite-247x296.jpg",
+            },
+            {
+              title: "DCS®6 with RUVIS",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/DCS®6-with-RUVIS-247x296.jpg",
+            },
+            {
+              title: "Evidence Collection Crime Scene Kit",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/Evidence-Collection-and-Ide-247x296.jpg",
+            },
+            {
+              title: "Forensic Server",
+              category: "Forensic Science",
+              image: "./assets/images/Forensic Science/Server-247x296.jpg",
+            },
+            {
+              title: "Forensic Workstation",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/ForensicWorkstationAntAnalyzer-247x296.jpg",
+            },
+            {
+              title: "Mobile ARSENAL",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/Mobile-ARSENAL-247x296.jpg",
+            },
+            {
+              title: "SKV Versatile Video Surveillance System",
+              category: "Forensic Science",
+              image:
+                "./assets/images/Forensic Science/SKV-Versatile-Video-Surveil-247x296.jpg",
+            },
+            {
+              title: "VFAN (Verify Fingerprints from AFIS & NID)",
+              category: "Forensic Science",
+              image: "./assets/images/Forensic Science/VFAN-247x296.jpg",
+            },
+            {
+              title:
+                "VSC® 900 The complete solution for hybrid document interrogations",
+              category: "Forensic Science",
+              image: "./assets/images/Forensic Science/VSC900-247x296.jpg",
+            },
+            {
+              title: "VSC9000-Advanced Forensic Document Examination System",
+              category: "Forensic Science",
+              image: "./assets/images/Forensic Science/VSC9000-247x296.jpg",
+            },
+
+            {
+              title: "VSC9000-Advanced Forensic Document Examination System",
+              category: "Forensic Science",
+              image: "./assets/images/Forensic Science/VSC9000-247x296.jpg",
+            },
+            {
+              title: "e-Prescription",
+              category: "Hospital Automation",
+              image:
+                "./assets/images/Hospital Automation/e-Prescription-247x296.jpg",
+            },
+            {
+              title: "Electronic Medical Records (EMR)",
+              category: "Hospital Automation",
+              image:
+                "./assets/images/Hospital Automation/Electronic-Medical-Records-EMR-247x296.jpg",
+            },
+            {
+              title: "Hospital Information System",
+              category: "Hospital Automation",
+              image:
+                "./assets/images/Hospital Automation/Hospital-Automation-247x296.jpg",
+            },
+            {
+              title: "Picture Archiving and Communication System (PACS)",
+              category: "Hospital Automation",
+              image:
+                "./assets/images/Hospital Automation/Installation-of-PACS-system-247x296.jpg",
+            },
+            {
+              title: "Coil Winding Machines",
+              category: "Industrial Machinery",
+              image:
+                "./assets/images/Industrial Machinery/Coil-Winding-Machines-247x296.jpg",
+            },
+            {
+              title: "Hardness Tester",
+              category: "Industrial Machinery",
+              image:
+                "./assets/images/Industrial Machinery/Hardness-Tester-247x296.jpg",
+            },
+            {
+              title: "Wire Enameling Machines",
+              category: "Industrial Machinery",
+              image:
+                "./assets/images/Industrial Machinery/Wire-Enameling-Machines-247x296.jpg",
+            },
+            {
+              title: "UTM (Universal Testing Machine)",
+              category: "Industrial Machinery",
+              image:
+                "./assets/images/Industrial Machinery/UTM-Universal-Testing-Mach-247x296.jpg",
+            },
+            {
+              title: "Autoclaves",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/Autoclaves-247x296.jpg",
+            },
+            {
+              title: "Blood Analyzers",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/Blood-Analyzers-247x296.jpg",
+            },
+            {
+              title: "Centrifuges",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/Centrifuge-247x296.jpg",
+            },
+            {
+              title: "Color Doppler",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/color_doppler-247x296.jpg",
+            },
+            {
+              title: "Covid-19 Test Kit",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/Covid-19-Test-Kit-247x296.jpg",
+            },
+            {
+              title: "Extraction Machine (Nucleic acid isolation system)",
+              category: "Laboratory",
+              image:
+                "./assets/images/Laboratory/Extraction-Machine-Nucleic--247x296.jpg",
+            },
+            {
+              title: "Gas Chromatographs",
+              category: "Laboratory",
+              image:
+                "./assets/images/Laboratory/Gas-Chromatographs-247x296.jpg",
+            },
+            {
+              title: "Hematology Analyzers",
+              category: "Laboratory",
+              image:
+                "./assets/images/Laboratory/Hematology-Analyzers-247x296.jpg",
+            },
+            {
+              title: "Incubators",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/incubators-247x296.jpg",
+            },
+            {
+              title: "Mass Spectrometers",
+              category: "Laboratory",
+              image:
+                "./assets/images/Laboratory/Mass-Spectrometers-247x296.jpg",
+            },
+            {
+              title: "Microscopes",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/Microscopes-247x296.jpg",
+            },
+            {
+              title: "RNA Analyzer",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/RNA-Analyzer-247x296.jpg",
+            },
+            {
+              title: "Shaker machine",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/Shaker-machine-247x296.jpg",
+            },
+            {
+              title: "Spectrophotometers",
+              category: "Laboratory",
+              image:
+                "./assets/images/Laboratory/Spectrophotometers-247x296.jpg",
+            },
+            {
+              title: "X-Ray Machine",
+              category: "Laboratory",
+              image: "./assets/images/Laboratory/x-ray-machine-923-247x296.jpg",
+            },
+            {
+              title: "Blood Bank Refrigerators",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Blood-Bank-Refrigerator-247x296.jpeg",
+            },
+            {
+              title: "Cold Chain Equipment",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Cold-Chain-Equipmentmf-314-247x296.jpg",
+            },
+            {
+              title: "Defibrillators",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Defibrillators-247x296.jpeg",
+            },
+            {
+              title: "Patient Monitors",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Patient-Monitors-247x296.jpg",
+            },
+            {
+              title: "Ultra Low Freezers",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Ultra-Low-Freezers-247x296.jpg",
+            },
+            {
+              title: "Vaccine Refrigerators",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Vaccine-Refrigerators-247x296.jpg",
+            },
+            {
+              title: "Ventilators",
+              category: "Medical Equipment",
+              image:
+                "./assets/images/Medical Equipment/Ventilators-247x296.jpg",
+            },
+            {
+              title: "Distillation Column",
+              category: "Oil Refinery & Petrochemical",
+              image:
+                "./assets/images/Oil Refinery & Petrochemical/Distillation-Column-247x296.jpg",
+            },
+            {
+              title: "Heat Exchanger",
+              category: "Oil Refinery & Petrochemical",
+              image:
+                "./assets/images/Oil Refinery & Petrochemical/Heat-Exchanger-247x296.jpg",
+            },
+            {
+              title: "Process Control Instruments",
+              category: "Oil Refinery & Petrochemical",
+              image:
+                "./assets/images/Oil Refinery & Petrochemical/Process-Control-Instrumen-247x296.jpg",
+            },
+            {
+              title: "Radar Gauging System",
+              category: "Oil Refinery & Petrochemical",
+              image:
+                "./assets/images/Oil Refinery & Petrochemical/Radar-Gauging-System-247x296.jpg",
+            },
+            {
+              title: "Aerospace Equipment Software",
+              category: "Others",
+              image:
+                "./assets/images/other/Aerospace-Equipment-Softwar-247x296.jpg",
+            },
+            {
+              title: "ARFF Fire Truck",
+              category: "Others",
+              image: "./assets/images/other/AircaftDiamond-247x296.jpg",
+            },
+            {
+              title: "Automated Ballistic Identification System",
+              category: "Others",
+              image:
+                "./assets/images/other/Automated-Ballistic-Identif-247x296.jpg",
+            },
+
+            {
+              title: "Aviation Rescue Fire Fighting Truck",
+              category: "Others",
+              image: "./assets/images/other/arff-247x189.jpeg",
+            },
+            {
+              title: "Blood Bank Refrigerators",
+              category: "Others",
+              image:
+                "./assets/images/other/Blood-bank-refrigerator-247x296.jpg",
+            },
+            {
+              title: "Crime Analysis Software",
+              category: "Others",
+              image: "./assets/images/other/Software-247x296.jpg",
+            },
+            {
+              title: "Crime Scene & Mobile Command Vehicle",
+              category: "Others",
+              image: "./assets/images/other/Crime-Scene-Mobile-247x296.jpg",
+            },
+            {
+              title: "Defense Equipment",
+              category: "Others",
+              image: "./assets/images/other/Security-Intelligence-247x296.jpg",
+            },
+            {
+              title: "Diamond Aircraft",
+              category: "Others",
+              image: "./assets/images/other/AircaftDiamond-247x296.jpg",
+            },
+            {
+              title: "ECG Machine",
+              category: "Others",
+              image: "./assets/images/other/ECG-Machine1-247x296.jpg",
+            },
+            {
+              title: "Freezer Ambulance",
+              category: "Others",
+              image: "./assets/images/other/Embulance-247x296.jpg",
+            },
+            {
+              title: "Instrument-Landing-System",
+              category: "Others",
+              image:
+                "./assets/images/other/Instrument-Landing-System-247x296.jpg",
+            },
+            {
+              title: "Food Testing Lab",
+              category: "Turnkey Lab & Projects",
+              image:
+                "./assets/images/Turnkey Lab & Projects/Food-Testing-Lab-247x296.jpg",
+            },
+            {
+              title: "Geospatial and GIS Project Experience",
+              category: "Turnkey Lab & Projects",
+              image:
+                "./assets/images/Turnkey Lab & Projects/GeospatialandGISProjectExperience-247x296.jpg",
+            },
+            {
+              title: "Khulna Essential Latex Plant (KELP)",
+              category: "Turnkey Lab & Projects",
+              image:
+                "./assets/images/Turnkey Lab & Projects/edcl1-1-247x296.jpg",
+            },
+            {
+              title: "Radar Tank Gauging System",
+              category: "Turnkey Lab & Projects",
+              image:
+                "./assets/images/Turnkey Lab & Projects/RadarTankGaugingSystem-247x296.jpg",
+            },
+           
+
+          ];
+
+          /* ==================================
+       PRODUCTS
+
+       Real data use korar jonno
+       demo duplicate use kora hocche na.
+    =================================== */
+
+          const products = ref(
+            baseProducts.map((p, i) => ({
+              ...p,
+              id: i + 1,
+            })),
+          );
+
+          /* ==================================
+       FILTER PRODUCTS
+    =================================== */
+
+          const filteredProducts = computed(() => {
+            if (activeCat.value === "All") {
+              return products.value;
+            }
+
+            return products.value.filter((p) => {
+              return p.category === activeCat.value;
+            });
+          });
+
+          /* ==================================
+       PAGINATION
+    =================================== */
+
+          const totalPages = computed(() => {
+            return Math.max(
+              1,
+              Math.ceil(filteredProducts.value.length / perPage),
+            );
+          });
+
+          const pageItems = computed(() => {
+            const start = (page.value - 1) * perPage;
+
+            return filteredProducts.value.slice(start, start + perPage);
+          });
+
+          const shownProducts = computed(() => {
+            return pageItems.value.slice(0, visible.value);
+          });
+
+          const hasMore = computed(() => {
+            return visible.value < pageItems.value.length;
+          });
+
+          /* ==================================
+       PAGE NUMBERS
+    =================================== */
+
+          const pageList = computed(() => {
+            const total = totalPages.value;
+            const cur = page.value;
+
+            if (total <= 7) {
+              return Array.from({ length: total }, (_, i) => i + 1);
+            }
+
+            const list = [1];
+
+            if (cur > 3) {
+              list.push("...");
+            }
+
+            for (
+              let n = Math.max(2, cur - 1);
+              n <= Math.min(total - 1, cur + 1);
+              n++
+            ) {
+              list.push(n);
+            }
+
+            if (cur < total - 2) {
+              list.push("...");
+            }
+
+            list.push(total);
+
+            return list;
+          });
+
+          /* ==================================
+       SCROLL TO CONTENT
+    =================================== */
+
+          const scrollToGrid = async () => {
+            await nextTick();
+
+            const target =
+              activeCat.value === "All"
+                ? document.getElementById("all-products")
+                : document.getElementById("category-details");
+
+            target?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          };
+
+          /* ==================================
+       SELECT CATEGORY
+
+       Sidebar and category icon both
+       use this same function.
+    =================================== */
+
+          const selectCat = (name) => {
+            activeCat.value = name;
+
+            page.value = 1;
+            visible.value = firstShow;
+
+            const url = new URL(window.location.href);
+
+            if (name === "All") {
+              url.searchParams.delete("cat");
+            } else {
+              url.searchParams.set("cat", name);
+            }
+
+            history.replaceState({}, "", url);
+
+            scrollToGrid();
+          };
+
+          /* ==================================
+       LOAD MORE
+    =================================== */
+
+          const loadMore = () => {
+            if (loading.value || !hasMore.value) return;
+
+            loading.value = true;
+
+            setTimeout(() => {
+              visible.value += step;
+
+              loading.value = false;
+            }, 450);
+          };
+
+          /* ==================================
+       GO TO PAGE
+    =================================== */
+
+          const goPage = (n) => {
+            if (n < 1 || n > totalPages.value) return;
+
+            page.value = n;
+
+            visible.value = firstShow;
+
+            scrollToGrid();
+          };
+
+          /* ==================================
+       RESET WHEN CATEGORY CHANGES
+    =================================== */
+
+          watch(activeCat, () => {
+            page.value = 1;
+
+            visible.value = firstShow;
+          });
+
+          /* ==================================
+       URL CATEGORY LOAD
+    =================================== */
+
+          onMounted(() => {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            const cat = urlParams.get("cat");
+
+            if (
+              cat &&
+              (sidebarCats.value.includes(cat) ||
+                categories.value.some((c) => c.name === cat))
+            ) {
+              activeCat.value = cat;
+            }
+          });
+
+          /* ==================================
+       IMAGE FALLBACK
+    =================================== */
+
+          const placeholder =
+            "data:image/svg+xml;utf8," +
+            encodeURIComponent(
+              '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="#eef2f7"/><text x="50%" y="52%" text-anchor="middle" fill="#9aa7b5" font-size="16" font-family="Arial">No Image</text></svg>',
+            );
+
+          const onImgError = (e) => {
+            e.target.onerror = null;
+
+            e.target.src = placeholder;
+          };
+
+          /* ==================================
+       RETURN
+    =================================== */
+
+          return {
+            activeCat,
+            categories,
+            sidebarCats,
+            selectedCategory,
+            showCategoryGrid,
+            dir,
+            pdir,
+            page,
+            totalPages,
+            pageList,
+            shownProducts,
+            hasMore,
+            loading,
+            selectCat,
+            loadMore,
+            goPage,
+            onImgError,
+          };
+        },
+      }).mount("#app");
+      // Common Navbar Load
+document.addEventListener("DOMContentLoaded", async function () {
+
+  try {
+    // Load Navbar
+    const response = await fetch("./navbar.html");
+
+    if (!response.ok) {
+      throw new Error("Navbar file not found!");
+    }
+
+    const data = await response.text();
+
+    // Parse navbar.html
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data, "text/html");
+
+    // Load Navbar CSS
+    doc.querySelectorAll("style").forEach(style => {
+      document.head.appendChild(style.cloneNode(true));
+    });
+
+    // Insert Navbar Header
+    const header = doc.querySelector("header");
+
+    if (!header) {
+      throw new Error("Navbar header not found!");
+    }
+
+    const navbar = document.getElementById("navbar");
+    navbar.innerHTML = header.outerHTML;
+
+    // Hamburger Toggle
+    const toggler = navbar.querySelector("#navToggler");
+    const navLinks = navbar.querySelector("#navLinks");
+
+    if (toggler && navLinks) {
+
+      toggler.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("show");
+
+        toggler.setAttribute("aria-expanded", isOpen);
+
+        toggler.innerHTML = isOpen
+          ? '<i class="bi bi-x-lg"></i>'
+          : '<i class="bi bi-list"></i>';
+
+      });
+
+    }
+
+    // Search Toggle
+    const searchToggle = navbar.querySelector("#searchToggle");
+    const searchBox = navbar.querySelector("#searchBox");
+    const searchInput = navbar.querySelector("#navbarSearchInput");
+    const searchForm = navbar.querySelector("#navbarSearchForm");
+
+    if (searchToggle && searchBox) {
+
+      searchToggle.addEventListener("click", function () {
+
+        const isOpen = searchBox.classList.toggle("show");
+
+        searchToggle.setAttribute("aria-expanded", isOpen);
+
+        if (isOpen) searchInput.focus();
+
+      });
+
+    }
+
+    if (searchForm && searchInput) {
+
+      searchForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const query = searchInput.value.trim();
+
+        if (query) {
+          window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+          );
+        }
+
+      });
+
+    }
+
+    console.log("Navbar loaded successfully!");
+
+  } catch (error) {
+    console.error("Navbar Error:", error);
+  }
+
+});
+    </script>
+  </body>
+</html>

@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+  <head>
+   <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Our Clients | Sterling Multi Technologies Limited</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    /* ===== Our Clients Section ===== */
+.our-clients-section {
+  background: #ffffff;
+  padding: 60px 0;
+}
+
+.clients-heading h2 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #172536;
+  margin-bottom: 12px;
+}
+
+.clients-heading-line {
+  display: block;
+  width: 55px;
+  height: 3px;
+  background: #e6a800;
+  margin: auto;
+}
+
+.client-card {
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  padding: 20px 15px;
+  transition: all 0.3s ease;
+}
+
+.client-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+  border-color: #e6a800;
+}
+
+.client-logo {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.client-logo img {
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.client-card:hover .client-logo img {
+  transform: scale(1.06);
+}
+
+.client-info p {
+  color: #172536;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.no-logo {
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .clients-heading h2 {
+    font-size: 27px;
+  }
+
+  .client-card {
+    padding: 15px 10px;
+  }
+
+  .client-logo {
+    height: 100px;
+  }
+
+  .client-logo img {
+    max-height: 85px;
+  }
+
+  .client-info p {
+    font-size: 12px;
+  }
+}
+    /* ===== Footer Section ===== */
+    .footer-widgets {
+      background: #172536;
+      color: #cbd3dc;
+      padding: 55px 0 45px;
+      width: 100%;
+    }
+
+    .footer-widgets .row {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Footer Columns */
+    .footer-widgets .widget {
+      padding: 0 25px;
+      margin-bottom: 20px;
+    }
+
+    /* Footer Heading */
+    .footer-widgets h3 {
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      position: relative;
+      padding-bottom: 12px;
+      text-transform: capitalize;
+    }
+
+    .footer-widgets h3::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 45px;
+      height: 3px;
+      background: #e6a800;
+      transition: width 0.3s ease;
+    }
+
+    .footer-widgets .widget:hover h3::after {
+      width: 70px;
+    }
+
+    /* Footer Text */
+    .footer-widgets .textwidget {
+      color: #cbd3dc;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .footer-widgets p {
+      color: #cbd3dc;
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 0;
+    }
+
+    /* Footer Links */
+    .footer-widgets a {
+      color: #cbd3dc;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-widgets a:hover {
+      color: #e6a800;
+      padding-left: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .footer-widgets {
+        padding: 45px 0 30px;
+      }
+
+      .footer-widgets .widget {
+        padding: 0 15px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .footer-widgets .row {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .footer-widgets .widget {
+        width: 100%;
+        padding: 0 15px;
+        margin-bottom: 30px;
+      }
+
+      .footer-widgets h3 {
+        font-size: 19px;
+        margin-bottom: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .footer-widgets {
+        padding: 35px 0 20px;
+      }
+
+      .footer-widgets .textwidget,
+      .footer-widgets p {
+        font-size: 13px;
+      }
+    }
+
+    /* ===== Copyright Area ===== */
+    .copyright-area {
+      background: #101c2a;
+      color: #cbd3dc;
+      padding: 18px 0;
+      font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .copyright-area .row {
+      min-height: 35px;
+    }
+
+    .copyright-area strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .copyright-right {
+      color: #e6a800;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .copyright-right:hover {
+      color: #ffffff;
+    }
+
+    /* Responsive */
+    @media (max-width: 767px) {
+      .copyright-area {
+        text-align: center;
+        padding: 15px 10px;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .copyright-right {
+        text-align: center !important;
+        margin-top: 5px;
+      }
+    }
+  </style>
+  <body>
+    <div id="app">
+      <!-- Navbar Load Here -->
+      <div id="navbar"></div>
+
+      <section class="our-clients-section py-5">
+        <div class="container">
+          <div id="clientsApp">
+            <!-- Section Heading -->
+            <div class="clients-heading text-center mb-5">
+              <h2>Our Clients</h2>
+              <span class="clients-heading-line"></span>
+            </div>
+
+            <!-- Clients Grid -->
+            <div class="row row-cols-2 row-cols-md-4 g-4">
+              <div class="col" v-for="(client, index) in clients" :key="index">
+                <div class="client-card">
+                  <!-- Client Logo -->
+                  <div class="client-logo">
+                    <img
+                      :src="client.image"
+                      :alt="client.name"
+                      class="img-fluid"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <!-- Client Name -->
+                  <div class="client-info text-center">
+                    <p>{{ client.name }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="main-footer">
+        <div class="footer-widgets">
+          <div class="container">
+            <div class="row g-4">
+              <!-- Contact Us -->
+
+              <div class="col-lg-4 col-md-6 footer-column">
+                <h3 class="footer-title">Contact us</h3>
+
+                <div class="footer-text">
+                  <p>House-31, Road-4, Sector-3, Uttara</p>
+
+                  <p>Dhaka -1230, Bangladesh.</p>
+
+                  <p>
+                    Telephone:
+                    <a href="tel:+880258950512"> +880 2 58950512 – 3 </a>
+                  </p>
+
+                  <p>Fax: +880 2 58953556</p>
+                </div>
+              </div>
+
+              <!-- Message -->
+
+              <div class="col-lg-4 col-md-6 footer-column">
+                <h3 class="footer-title">Message</h3>
+
+                <p class="footer-text">
+                  Together, we are stronger. Every idea, every effort, and every
+                  challenge we overcome brings us one step closer to success.
+                  Keep believing in yourself and in the power of teamwork —
+                  great things are ahead!
+                </p>
+              </div>
+
+              <!-- Notice -->
+
+              <div class="col-lg-4 col-md-6 footer-column">
+                <h3 class="footer-title">Notice</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+
+        <div class="copyright-area">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                Copyright 2026 ©
+                <strong>Sterling Multi Technologies Limited</strong>
+              </div>
+
+              <div class="col-md-6 text-md-end copyright-right">
+                www.sterlingmultitech.com
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Vue 3 CDN -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+
+    <!-- Navbar Fetch -->
+    <script>
+      const { createApp, ref } = Vue;
+
+      createApp({
+        setup() {
+          const clients = ref([
+            {
+              name: "Asian Development Bank",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/1-adb.png",
+            },
+            {
+              name: "The World Bank",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/2-World-Bank.png",
+            },
+            {
+              name: "Bangladesh Bank",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/18-bb.png",
+            },
+   
+         
+            {
+              name: "CID | Bangladesh Police",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/6-CID-Bangladesh.jpg",
+            },
+            {
+              name: "Directorate General Defense Purchase",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/7-DGDP.png",
+            },
+            {
+              name: "Ministry of Education",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/8-Ministry-of-Education.jpg",
+            },
+            {
+              name: "Directorate General of Health Services (DGHS)",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/9-DGHS.png",
+            },
+            {
+              name: "Bangladesh Computer Council (BCC)",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/10-Bangladesh-Computer-Coun.png",
+            },
+            {
+              name: "Directorate General of Forces Intelligence (DGFI)",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/11-DGFI.png",
+            },
+            {
+              name: "Bangladesh University of Engineering and Technology",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/12-buet.png",
+            },
+            {
+              name: "Bangladesh Police",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/13-Bangladesh-Police.jpg",
+            },
+            {
+              name: "Essential Drugs Company Limited (EDCL)",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/14-edcl.png",
+            },
+            {
+              name: "Dhaka University (DU)",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/15-du.png",
+            },
+            {
+              name: "Directorate of Technical Education",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/16-Directorate-of-Technical.png",
+            },
+            {
+              name: "Rajshahi University of Engineering & Technology",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/17-ruet.png",
+            },
+            {
+              name: "Bangladesh Bank",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/18-bb.png",
+            },
+            {
+              name: "Khulna University",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/19-ku.png",
+            },
+            {
+              name: "Islamic University",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/20-Islamic-University.png",
+            },
+            {
+              name: "Chittagong University of Engineering & Technology",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/21-CUET.png",
+            },
+            {
+              name: "Shahjalal University of Science and Technology",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/22-shahjalal-science-and-technology-university.png",
+            },
+            {
+              name: "Water Supply And Sewerage Authority",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/23-wasa.png",
+            },
+            {
+              name: "National Security Intelligence",
+              image:
+                "https://sterlingmultitech.com/wp-content/uploads/2023/04/24-NSI.png",
+            },
+          ]);
+
+          return {
+            clients,
+          };
+        },
+      }).mount("#app");
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+  try {
+    // Load Navbar
+    const response = await fetch("./navbar.html");
+
+    if (!response.ok) {
+      throw new Error("Navbar file not found!");
+    }
+
+    const data = await response.text();
+
+    // Parse navbar.html
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data, "text/html");
+
+    // Load Navbar CSS
+    doc.querySelectorAll("style").forEach(style => {
+      document.head.appendChild(style.cloneNode(true));
+    });
+
+    // Insert Navbar Header
+    const header = doc.querySelector("header");
+
+    if (!header) {
+      throw new Error("Navbar header not found!");
+    }
+
+    const navbar = document.getElementById("navbar");
+    navbar.innerHTML = header.outerHTML;
+
+    // Hamburger Toggle
+    const toggler = navbar.querySelector("#navToggler");
+    const navLinks = navbar.querySelector("#navLinks");
+
+    if (toggler && navLinks) {
+
+      toggler.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("show");
+
+        toggler.setAttribute("aria-expanded", isOpen);
+
+        toggler.innerHTML = isOpen
+          ? '<i class="bi bi-x-lg"></i>'
+          : '<i class="bi bi-list"></i>';
+
+      });
+
+    }
+
+    // Search Toggle
+    const searchToggle = navbar.querySelector("#searchToggle");
+    const searchBox = navbar.querySelector("#searchBox");
+    const searchInput = navbar.querySelector("#navbarSearchInput");
+    const searchForm = navbar.querySelector("#navbarSearchForm");
+
+    if (searchToggle && searchBox) {
+
+      searchToggle.addEventListener("click", function () {
+
+        const isOpen = searchBox.classList.toggle("show");
+
+        searchToggle.setAttribute("aria-expanded", isOpen);
+
+        if (isOpen) searchInput.focus();
+
+      });
+
+    }
+
+    if (searchForm && searchInput) {
+
+      searchForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const query = searchInput.value.trim();
+
+        if (query) {
+          window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+          );
+        }
+
+      });
+
+    }
+
+    console.log("Navbar loaded successfully!");
+
+  } catch (error) {
+    console.error("Navbar Error:", error);
+  }
+
+});
+    </script>
+  </body>
+</html>

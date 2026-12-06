@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Company | Sterling Multi Technologies Limited</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Managing Director Section */
+      .md-section {
+        background: #ffffff;
+        padding: 60px 0;
+        color: #555;
+        font-family: Arial, sans-serif;
+      }
+
+      .md-heading h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #222;
+        text-transform: capitalize;
+        margin-bottom: 15px;
+      }
+
+      .heading-line {
+        display: block;
+        width: 65px;
+        height: 3px;
+        background: #e6a800;
+        margin: auto;
+      }
+
+      /* Main Content */
+      .md-content {
+        font-size: 15px;
+        line-height: 1.9;
+        text-align: justify;
+      }
+
+      .md-content p {
+        margin-bottom: 18px;
+      }
+
+      /* Managing Director Profile */
+      .md-profile {
+        float: right;
+        width: 232px;
+        margin: 5px 0 20px 30px;
+        text-align: center;
+      }
+
+      .md-profile img {
+        width: 232px;
+        height: auto;
+        display: block;
+        margin-bottom: 12px;
+        border-radius: 2px;
+      }
+
+      .md-profile figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #666;
+      }
+
+      .md-profile figcaption strong {
+        font-size: 15px;
+        color: #333;
+      }
+
+      /* Highlight Quote */
+      .md-quote {
+        clear: both;
+        margin: 35px 0;
+        padding: 20px 25px;
+        border-left: 4px solid #e6a800;
+        background: #f7f7f7;
+      }
+
+      .md-quote p {
+        color: #555;
+        font-size: 15px;
+        font-weight: 600;
+        font-style: italic;
+        margin: 0;
+        line-height: 1.8;
+      }
+
+      /* Business Content */
+      .business-content {
+        margin-top: 30px;
+      }
+
+      .business-content h3,
+      .partner-content h3 {
+        color: #333;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      /* Partner Quotes */
+      .partner-content {
+        margin-top: 30px;
+      }
+
+      .partner-quote {
+        padding: 20px 25px;
+        margin-bottom: 20px;
+        background: #fafafa;
+        border-left: 3px solid #e6a800;
+      }
+
+      .partner-quote p {
+        font-style: italic;
+        margin-bottom: 12px;
+      }
+
+      .partner-quote h5 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 3px;
+      }
+
+      .partner-quote span {
+        font-size: 13px;
+        color: #777;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 767px) {
+        .md-section {
+          padding: 40px 0;
+        }
+
+        .md-heading h2 {
+          font-size: 22px;
+        }
+
+        .md-profile {
+          float: none;
+          width: 100%;
+          margin: 0 auto 25px;
+          text-align: center;
+        }
+
+        .md-profile img {
+          width: 232px;
+          margin: 0 auto 12px;
+        }
+
+        .md-content {
+          font-size: 14px;
+          text-align: left;
+        }
+
+        .md-quote {
+          padding: 18px;
+        }
+
+        .business-content h3,
+        .partner-content h3 {
+          font-size: 17px;
+        }
+
+        .partner-quote {
+          padding: 15px;
+        }
+      }
+
+      /* ===== Footer Section ===== */
+      .footer-widgets {
+        background: #172536;
+        color: #cbd3dc;
+        padding: 55px 0 45px;
+        width: 100%;
+      }
+
+      .footer-widgets .row {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Footer Columns */
+      .footer-widgets .widget {
+        padding: 0 25px;
+        margin-bottom: 20px;
+      }
+
+      /* Footer Heading */
+      .footer-widgets h3 {
+        color: #ffffff;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 22px;
+        position: relative;
+        padding-bottom: 12px;
+        text-transform: capitalize;
+      }
+
+      .footer-widgets h3::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 45px;
+        height: 3px;
+        background: #e6a800;
+        transition: width 0.3s ease;
+      }
+
+      .footer-widgets .widget:hover h3::after {
+        width: 70px;
+      }
+
+      /* Footer Text */
+      .footer-widgets .textwidget {
+        color: #cbd3dc;
+        font-size: 14px;
+        line-height: 2;
+      }
+
+      .footer-widgets p {
+        color: #cbd3dc;
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 0;
+      }
+
+      /* Footer Links */
+      .footer-widgets a {
+        color: #cbd3dc;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-widgets a:hover {
+        color: #e6a800;
+        padding-left: 5px;
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+        .footer-widgets {
+          padding: 45px 0 30px;
+        }
+
+        .footer-widgets .widget {
+          padding: 0 15px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .footer-widgets .row {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .footer-widgets .widget {
+          width: 100%;
+          padding: 0 15px;
+          margin-bottom: 30px;
+        }
+
+        .footer-widgets h3 {
+          font-size: 19px;
+          margin-bottom: 15px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .footer-widgets {
+          padding: 35px 0 20px;
+        }
+
+        .footer-widgets .textwidget,
+        .footer-widgets p {
+          font-size: 13px;
+        }
+      }
+
+      /* ===== Copyright Area ===== */
+      .copyright-area {
+        background: #101c2a;
+        color: #cbd3dc;
+        padding: 18px 0;
+        font-size: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .copyright-area .row {
+        min-height: 35px;
+      }
+
+      .copyright-area strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .copyright-right {
+        color: #e6a800;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .copyright-right:hover {
+        color: #ffffff;
+      }
+
+      /* Responsive */
+      @media (max-width: 767px) {
+        .copyright-area {
+          text-align: center;
+          padding: 15px 10px;
+          font-size: 13px;
+          line-height: 1.8;
+        }
+
+        .copyright-right {
+          text-align: center !important;
+          margin-top: 5px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+<!-- ===================navbar==================== -->
+      <div id="navbar"></div>
+      
+      <!-- ================= MAIN CONTENT ================= -->
+      <section id="managing-director" class="md-section py-5">
+        <div class="container">
+          <div id="app">
+            <div class="row justify-content-center">
+              <div class="col-12">
+                <!-- Section Heading -->
+                <div class="md-heading text-center mb-4">
+                  <h2>From The Desk of the Managing Director</h2>
+                  <span class="heading-line"></span>
+                </div>
+
+                <!-- Managing Director Content -->
+                <div class="md-content">
+                  <!-- Managing Director Image -->
+                  <figure class="md-profile">
+                    <img
+                      src="https://sterlingmultitech.com/wp-content/uploads/2025/06/Eng-Md-Shahjalal.png"
+                      alt="Eng. Md. Shahjalal"
+                      class="img-fluid"
+                    />
+                    <figcaption>
+                      <strong>Eng. Md. Shahjalal</strong>
+                      <span>Managing Director</span>
+                      <span>Sterling Multi Technologies Limited</span>
+                    </figcaption>
+                  </figure>
+
+                  <!-- Main Message -->
+                  <div class="md-text">
+                    <p
+                      v-for="(paragraph, index) in introduction"
+                      :key="'intro-' + index"
+                    >
+                      {{ paragraph }}
+                    </p>
+                  </div>
+
+                  <!-- Highlight Quote -->
+                  <div class="md-quote">
+                    <p>
+                      We love our employees, we value our clients and we respect
+                      our well-wishers and Sterling International Group Ltd are
+                      proud to be a global entity.
+                    </p>
+                  </div>
+
+                  <!-- Transportation Business -->
+                  <div class="business-content">
+                    <h3>Excellence of Transportation Business.</h3>
+
+                    <p
+                      v-for="(paragraph, index) in transportation"
+                      :key="'transport-' + index"
+                    >
+                      {{ paragraph }}
+                    </p>
+                  </div>
+
+                  <!-- Overseas Partners -->
+                  <div class="partner-content">
+                    <h3>Complements from our overseas partners.</h3>
+
+                    <div
+                      class="partner-quote"
+                      v-for="(partner, index) in partners"
+                      :key="index"
+                    >
+                      <p>{{ partner.message }}</p>
+                      <h5>{{ partner.name }}</h5>
+                      <span>{{ partner.position }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FOOTER ================= -->
+
+      <footer class="main-footer">
+        <div class="footer-widgets">
+          <div class="container">
+            <div class="row g-4">
+              <!-- Contact Us -->
+
+              <div class="col-lg-4 col-md-6 footer-column">
+                <h3 class="footer-title">Contact us</h3>
+
+                <div class="footer-text">
+                  <p>House-31, Road-4, Sector-3, Uttara</p>
+
+                  <p>Dhaka -1230, Bangladesh.</p>
+
+                  <p>
+                    Telephone:
+                    <a href="tel:+880258950512"> +880 2 58950512 – 3 </a>
+                  </p>
+
+                  <p>Fax: +880 2 58953556</p>
+                </div>
+              </div>
+
+              <!-- Message -->
+
+              <div class="col-lg-4 col-md-6 footer-column">
+                <h3 class="footer-title">Message</h3>
+
+                <p class="footer-text">
+                  Together, we are stronger. Every idea, every effort, and every
+                  challenge we overcome brings us one step closer to success.
+                  Keep believing in yourself and in the power of teamwork —
+                  great things are ahead!
+                </p>
+              </div>
+
+              <!-- Notice -->
+
+              <div class="col-lg-4 col-md-6 footer-column">
+                <h3 class="footer-title">Notice</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+
+        <div class="copyright-area">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                Copyright 2026 ©
+                <strong>Sterling Multi Technologies Limited</strong>
+              </div>
+
+              <div class="col-md-6 text-md-end copyright-right">
+                www.sterlingmultitech.com
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vue 3 -->
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <script>
+      const { createApp, ref } = Vue;
+
+      createApp({
+        setup() {
+          const introduction = ref([
+            "Sterling International Group formally known as Sterling Multi-Technologies Ltd came into being in London in 1995 with the blessing and guidance of its founder Mr. H. Naqvi. In the subsequent years Mr. Naqvi, to diversify its company activities came to Bangladesh and joined hand with me to form Sterling International Group Ltd in Dhaka in the year 1997.",
+
+            "Since then Sterling with a group of professionals, Executives, Engineers and a team of dedicated IT professionals extended its business and services to almost every sector and areas of business in Bangladesh. This journey is still going on with utmost satisfaction of our valued clients.",
+
+            "For the success of this group and where these group is now standing at, my colleagues, officers and employees, even the tea boys & broomers deserve my heartfelt gratitude.",
+
+            "Sterling, since its inception till now it’s more than two and half decades, have been able to put its foot print in every segment of business and have been able to extend its services to more than twenty countries in the globe. We have our country offices and partner offices in UK, Germany, Sweden, Singapore, Malaysia, Hongkong, India etc.",
+          ]);
+
+          const transportation = ref([
+            "Sterling International Group Ltd at one stage in 2012 extended its foot print in the very potential transportation arena in Bangladesh. Bangladesh is a heavily densely populated country, thus the mobility market is booming and expanding pretty sharp. Keeping in mind of the fact, we run our fleet of vehicles in the private transportation sector having our own modern motor vehicle workshop and subsequently supplied various vehicles to our number of valued clients.",
+
+            "In our long journey of overseas trade and marketing we have been supported by a number of overseas partners, a few of them are Mr. Peter K. Gerkmann of F. Undutsch GmbH of Germany and Mr. Jonathan Munro Ford of Eagle International Group of UK who deserved our sincere thanks and heartfelt gratitude.",
+          ]);
+
+          const partners = ref([
+            {
+              message:
+                "At Sterling Multi Technologies Ltd, I help develop new products and ways of working that enable pharmaceutical manufacturers to develop new and better biopharmaceuticals. I love being able to make an impact! If you enjoy high intensity, recognition, and a high tech and creative work environment, you should consider STERLING Multi Technologies Ltd.",
+              name: "Peter K. Gerkmann",
+              position: "Managing Director / CEO, F. Undütsch GmbH, Germany.",
+            },
+            {
+              message:
+                "Eagle International Group has been involved with Sterling Multi Technologies Ltd for a number of years in the Asian Market. We have been delighted with their excellent performance which had resulted in Eagle being awarded a number of large contracts. Sterling have also excelled in after sales support with their dedicated engineering team responding and resolving a range of issues both quickly and economically, which has helped maintain Eagle’s excellent reputation. I would recommend Sterling without hesitation and please feel free to contact us for further reference.",
+              name: "Jonathan Munro Ford",
+              position: "Managing Director, Eagle International Group, UK.",
+            },
+          ]);
+
+          return {
+            introduction,
+            transportation,
+            partners,
+          };
+        },
+      }).mount("#app");
+
+      // Common Navbar Load
+document.addEventListener("DOMContentLoaded", async function () {
+
+  try {
+    // Load Navbar
+    const response = await fetch("./navbar.html");
+
+    if (!response.ok) {
+      throw new Error("Navbar file not found!");
+    }
+
+    const data = await response.text();
+
+    // Parse navbar.html
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data, "text/html");
+
+    // Load Navbar CSS
+    doc.querySelectorAll("style").forEach(style => {
+      document.head.appendChild(style.cloneNode(true));
+    });
+
+    // Insert Navbar Header
+    const header = doc.querySelector("header");
+
+    if (!header) {
+      throw new Error("Navbar header not found!");
+    }
+
+    const navbar = document.getElementById("navbar");
+    navbar.innerHTML = header.outerHTML;
+
+    // Hamburger Toggle
+    const toggler = navbar.querySelector("#navToggler");
+    const navLinks = navbar.querySelector("#navLinks");
+
+    if (toggler && navLinks) {
+
+      toggler.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("show");
+
+        toggler.setAttribute("aria-expanded", isOpen);
+
+        toggler.innerHTML = isOpen
+          ? '<i class="bi bi-x-lg"></i>'
+          : '<i class="bi bi-list"></i>';
+
+      });
+
+    }
+
+    // Search Toggle
+    const searchToggle = navbar.querySelector("#searchToggle");
+    const searchBox = navbar.querySelector("#searchBox");
+    const searchInput = navbar.querySelector("#navbarSearchInput");
+    const searchForm = navbar.querySelector("#navbarSearchForm");
+
+    if (searchToggle && searchBox) {
+
+      searchToggle.addEventListener("click", function () {
+
+        const isOpen = searchBox.classList.toggle("show");
+
+        searchToggle.setAttribute("aria-expanded", isOpen);
+
+        if (isOpen) searchInput.focus();
+
+      });
+
+    }
+
+    if (searchForm && searchInput) {
+
+      searchForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const query = searchInput.value.trim();
+
+        if (query) {
+          window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+          );
+        }
+
+      });
+
+    }
+
+    console.log("Navbar loaded successfully!");
+
+  } catch (error) {
+    console.error("Navbar Error:", error);
+  }
+
+});
+    </script>
+  </body>
+</html>

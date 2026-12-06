@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sterling Multi Technologies Limited</title>
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"/>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+
+  <body>
+    <main id="app">
+      <!-- ========== HEADER / NAVBAR ========== -->
+     <div id="navbar"></div>
+
+      <!-- ========== SLIDER ========== -->
+      <section class="slider" id="home">
+        <div
+          id="carouselExampleDark"
+          class="carousel slide"
+          data-bs-ride="carousel"
+          data-bs-interval="5000"
+          data-bs-pause="hover"
+          data-bs-touch="true"
+        >
+          <div class="carousel-indicators">
+            <button
+              v-for="(slide, index) in slides"
+              :key="slide.image"
+              type="button"
+              data-bs-target="#carouselExampleDark"
+              :data-bs-slide-to="index"
+              :class="{ active: index === 0 }"
+              :aria-current="index === 0 ? 'true' : null"
+              :aria-label="`Slide ${index + 1}`"
+            ></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div
+              class="carousel-item"
+              v-for="(slide, index) in slides"
+              :key="slide.image"
+              :class="{ active: index === 0 }"
+            >
+              <img
+                :src="`./assets/images/${slide.image}`"
+                :alt="slide.title"
+                class="slider-image"
+              />
+              <div class="image-overlay">
+                <div class="h-100">
+                  <div class="content-box">
+                    <h2 data-aos="fade-up" data-aos-delay="200">
+                      {{ slide.title }}
+                    </h2>
+                    <a
+                      :href="slide.link"
+                      class="btn-style-one btn-style-two"
+                      data-aos="fade-up"
+                      data-aos-delay="300"
+                    >
+                      <span class="btn-title">read more</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- --------------------------brands------------- -->
+      <section class="brand-section py-2">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="title-line"></span>
+
+            <span class="section-title-main">
+              <i class="bi bi-chevron-down"></i>
+              Brand / Principal
+            </span>
+
+            <span class="title-line"></span>
+          </h2>
+        </div>
+        <div class="container-fluid">
+          <div class="logo-slider">
+            <div class="logo-track">
+              <div class="logo-group">
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Cisco.jpg"
+                    alt="Cisco"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/dell-china.jpg"
+                    alt="Dell"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Fortinet.jpg"
+                    alt="Fortinet"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Germany-F-undutsch.jpg"
+                    alt="Germany"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Motherwell.jpg"
+                    alt="Motherwell"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/AtysMedical.jpg"
+                    alt="Atys Medical"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Chinetti.jpg"
+                    alt="Chinetti"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Instron.jpg"
+                    alt="Instron"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/PapilonRussia.jpg"
+                    alt="Papilon"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Ansys.jpg"
+                    alt="Ansys"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/FosterFreeeman.jpg"
+                    alt="Foster Freeman"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/HENAME.jpg"
+                    alt="HENAME"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/ISISpace-1.jpg"
+                    alt="ISISpace"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/nutanix.jpg"
+                    alt="Nutanix"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/PSP.jpg"
+                    alt="PSP"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Sinitechfw.png"
+                    alt="Sinitech"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/SIRCHIE-1.jpg"
+                    alt="Sirchie"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/TERCO.jpg"
+                    alt="Terco"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/TML.jpg"
+                    alt="TML"
+                  />
+                </div>
+                <div class="logo-item">
+                  <img
+                    src="https://sterlingmultitech.com/wp-content/uploads/2025/08/Vestfrost.jpg"
+                    alt="Vestfrost"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===============end of brands====================== -->
+      <!-- ========== PRODUCTS ========== -->
+
+      <section class="completed-project" id="products">
+        <div class="container text-center">
+          <h6 class="section-subtitle">What We Did</h6>
+          <h2 class="section-title">Products</h2>
+        </div>
+
+        <div class="p-4">
+          <div class="row">
+            <div
+              class="col-sm-12 col-md-6 col-lg-3 mb-4"
+              v-for="(product, index) in products"
+              :key="product.title"
+            >
+              <div
+                class="project-item"
+                :data-aos="product.animation"
+                 @click="openProductCategory(product)"
+        style="cursor: pointer;"
+              >
+                <img
+                  :src="`./assets/images/${product.image}`"
+                  :alt="product.title"
+                  class="project-image"
+                />
+
+                <div class="text-overlay">
+                  <h4>{{ product.title }}</h4>
+                  <p>{{ product.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================client================ -->
+
+      <section class="client-section py-2">
+        <div class="container">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 col-md-10">
+              <div class="client-section-title">
+                <span class="client-title-line"></span>
+
+                <h2 class="client-title-main">
+                  <i class="bi bi-people-fill"></i>
+                  Valued Customers
+                </h2>
+
+                <span class="client-title-line"></span>
+              </div>
+
+              <p class="text-muted mb-2">
+                We have successfully served national and international clients.
+                Let's take a look at our valued clients.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="container-fluid">
+          <div class="client-slider" id="clientSlider">
+            <div class="client-track">
+              <div class="client-group">
+                <div class="client-logo">
+                  <img src="./assets/images/1-adb.png" alt="ADB" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/2-World-Bank.png"
+                    alt="World Bank"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/4-un.png" alt="United Nations" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/6-CID-Bangladesh.jpg"
+                    alt="CID Bangladesh"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/7-DGDP.png" alt="DGDP" />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/9-DGHS.png" alt="DGHS" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/10-Bangladesh-Computer-Coun.png"
+                    alt="BCC"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/11-DGFI.png" alt="DGFI" />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/12-buet.png" alt="BUET" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/13-Bangladesh-Police.jpg"
+                    alt="Bangladesh Police"
+                  />
+                </div>
+
+
+
+                <div class="client-logo">
+                  <img src="./assets/images/15-du.png" alt="Dhaka University" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/16-Directorate-of-Technical.png"
+                    alt="Directorate of Technical Education"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/17-ruet.png" alt="RUET" />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/18-bb.png" alt="Bangladesh Bank" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/19-ku.png"
+                    alt="Khulna University"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/20-Islamic-University.png"
+                    alt="Islamic University"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/21-CUET.png" alt="CUET" />
+                </div>
+
+                <div class="client-logo">
+                  <img
+                    src="./assets/images/22-shahjalal-science-and-technology-university.png"
+                    alt="SUST"
+                  />
+                </div>
+
+                <div class="client-logo">
+                  <img src="./assets/images/24-NSI.png" alt="NSI" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================end of client======================== -->
+      <!-- ========== QUOTE ========== -->
+      <section class="quote">
+        <div class="container">
+          <p class="quote-text" data-aos="fade-up">
+            About Us <br />
+            Sterling Multi Technologies Ltd, established in 1995 <br />
+            Provides quality products and after sales services for industrial
+            installations, environmental, medical, pharmaceutical, routine &
+            research laboratory, educational, health and energy sector. It is
+            involved in the design, procurement, construction and maintenance,
+            operations in the areas of civil works for industrial
+            infrastructures, the water resources business.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================chart========================= -->
+      <section class="container py-5">
+        <div class="row align-items-center g-4">
+          <!-- Image column -->
+          <div class="col-12 col-md-6">
+            <img
+              src="https://sterlingmultitech.com/wp-content/uploads/2025/06/STERLING-Activities.jpg"
+              srcset="
+                https://sterlingmultitech.com/wp-content/uploads/2025/06/STERLING-Activities.jpg         710w,
+                https://sterlingmultitech.com/wp-content/uploads/2025/06/STERLING-Activities-510x312.jpg 510w,
+                https://sterlingmultitech.com/wp-content/uploads/2025/06/STERLING-Activities-654x400.jpg 654w
+              "
+              sizes="(max-width: 710px) 100vw, 710px"
+              width="710"
+              height="434"
+              loading="lazy"
+              alt="Sterling Activities"
+              class="img-fluid w-100 rounded"
+            />
+          </div>
+
+          <!-- Content column -->
+          <div class="col-12 col-md-6">
+            <div
+              class="content-card bg-white p-3 p-md-4 shadow animate-bounce-in-up"
+            >
+              <p class="text-dark">
+                At Sterling, we simplify success by building on trust,
+                transparency, and commitment. With reliable service and deep
+                expertise, we help accelerate your growth and strengthen your
+                long-term success.
+              </p>
+
+              <h3 class="h5 fw-bold mt-4 mb-3">
+                Our Commitment and we uncompromise for
+              </h3>
+
+              <!-- Accordion -->
+              <div class="accordion" id="commitmentAccordion">
+                <div
+                  class="accordion-item"
+                  v-for="item in items"
+                  :key="item.id"
+                >
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      :class="{ collapsed: activeId !== item.id }"
+                      type="button"
+                      :aria-expanded="activeId === item.id"
+                      :aria-controls="'content-' + item.id"
+                      @click="toggle(item.id)"
+                    >
+                      {{ item.title }}
+                    </button>
+                  </h2>
+
+                  <transition name="slide">
+                    <div
+                      v-show="activeId === item.id"
+                      :id="'content-' + item.id"
+                      class="accordion-body"
+                    >
+                      {{ item.content }}
+                    </div>
+                  </transition>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ======================end of chart========================= -->
+      <!-- ======================Our Activities====================== -->
+      <section class="activities-section" id="activities">
+        <div class="container position-relative">
+          <!-- Title -->
+          <h2 class="activities-title">
+            <span><i class="bi bi-list"></i> Our Activities</span>
+          </h2>
+
+          <!-- Subtitle -->
+          <h3 class="activities-subtitle">
+            Our currently turnover is US$10 (Ten) MN.<br />
+            We supply under World Bank, ADB or Govt. tenders as
+          </h3>
+
+          <!-- Lists -->
+          <div class="row g-4 justify-content-center">
+            <div
+              class="col-12 col-md-4"
+              v-for="(column, index) in columns"
+              :key="index"
+            >
+              <ul class="activities-list">
+                <li v-for="item in column" :key="item">{{ item }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== NEWS & EVENTS ========== -->
+      <section class="current-appeals" id="events">
+        <div class="container">
+          <h2 class="section-title">News and Events</h2>
+        </div>
+        <div class="container">
+          <div class="row g-4">
+            <div
+              class="col-sm-12 col-md-6 col-lg-4"
+              v-for="(event, index) in events"
+              :key="index"
+            >
+              <div class="appeals-item" :data-aos="event.animation">
+                <img
+                  :src="`./assets/images/${event.image}`"
+                  :alt="event.title"
+                />
+                <div class="appeals-item-content">
+                  <a :href="event.link">
+                    <h4>{{ event.title }}</h4>
+                  </a>
+                  <span class="tag">{{ event.date }}</span>
+                  <p>{{ event.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ========== CONTACT ========== -->
+      <section class="contact" id="contacts">
+        <!-- Floating background shapes -->
+
+        <div class="container position-relative">
+          <div class="row align-items-center g-5">
+            <!-- Left: info -->
+            <div class="col-12 col-md-6" data-aos="fade-right">
+              <h6 class="section-subtitle" data-aos="fade-up">Contact Us</h6>
+              <h2 class="section-title" data-aos="fade-up">
+                Sterling Multi Technologies Limited
+              </h2>
+
+              <p>
+                Together, we are stronger. Every idea, every effort, and every
+                challenge we overcome brings us one step closer to success. Keep
+                believing in yourself and in the power of teamwork — great
+                things are ahead!
+              </p>
+              <div class="info-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="info-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h6>Address</h6>
+                  <p>
+                    House-31, Road-4, Sector-3, Uttara Dhaka -1230, Bangladesh.
+                  </p>
+                </div>
+              </div>
+
+              <div class="info-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <h6>Phone</h6>
+                  <p>
+                    Telephone:
+                    <a href="tel:+88025895051">+880 2 58950512 – 3</a>
+                  </p>
+                  <p>Fax: +880 2 58953556</p>
+                </div>
+              </div>
+
+              <div class="info-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="info-icon"><i class="fa-solid fa-globe"></i></div>
+                <div>
+                  <h6>Website</h6>
+                  <p>
+                    <a
+                      href="https://www.sterlingmultitech.com"
+                      target="_blank"
+                      rel="noopener"
+                      >www.sterlingmultitech.com</a
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <div class="info-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="info-icon">
+                  <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <div>
+                  <h6>Email</h6>
+                  <p>
+                    <a href="mailto: info@sterlinginternationalgroup.com">
+                      info@sterlinginternationalgroup.com</a
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: form -->
+            <div class="col-12 col-md-6">
+              <form
+                class="contact-form"
+                data-aos="fade-left"
+                @submit.prevent="submitForm"
+              >
+                <h4 class="form-heading">Send us a message</h4>
+
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  v-model="form.name"
+                  required
+                />
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  v-model="form.email"
+                  required
+                />
+                <input
+                  type="text"
+                  placeholder="Subject"
+                  v-model="form.subject"
+                  required
+                />
+                <textarea
+                  rows="6"
+                  placeholder="Your Message"
+                  v-model="form.message"
+                  required
+                ></textarea>
+
+                <button type="submit" class="btn-send" :disabled="sending">
+                  <span v-if="!sending"
+                    >Send Message <i class="bi bi-send-fill ms-2"></i
+                  ></span>
+                  <span v-else>Sending...</span>
+                </button>
+
+                <transition name="fade">
+                  <div v-if="success" class="success-msg">
+                    <i class="bi bi-check-circle-fill me-2"></i>Thank you! Your
+                    message has been sent.
+                  </div>
+                </transition>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ========== FOOTER ========== -->
+      <footer class="footer">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-12 col-md-3 col-lg-4">
+              <div class="footer-item">
+                <h5 class="box-title">Sterling Multi Technologies Limited</h5>
+                <p>
+                  Together, we are stronger. Every idea, every effort, and every
+                  challenge we overcome brings us one step closer to success.
+                  Keep believing in yourself and in the power of teamwork —
+                  great things are ahead!
+                </p>
+                <ul class="social-icons">
+                  <li v-for="social in socialLinks" :key="social.icon">
+                    <a :href="social.link" :aria-label="social.name"
+                      ><i :class="social.icon"></i
+                    ></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-sm-12 col-md-3 col-lg-4">
+              <div class="footer-item">
+                <h5 class="box-title">Company</h5>
+                <ul class="list-unstyled">
+                  <li v-for="item in companyLinks" :key="item.label">
+                    <a :href="item.link">{{ item.label }}</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-4">
+              <div class="footer-item footer-contact">
+                <h5 class="box-title">Contact</h5>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fa-solid fa-phone"></i> Telephone: +880 2 58950512
+                    – 3
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    info@sterlinginternationalgroup.com
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-location-dot"></i> House-31, Road-4,
+                    Sector-3, Uttara Dhaka -1230, Bangladesh.
+                  </li>
+                  <li>
+                    <form
+                      class="position-relative"
+                      @submit.prevent="subscribeNewsletter"
+                    >
+                      <input
+                        class="input-email"
+                        type="email"
+                        placeholder="Enter your email"
+                        v-model.trim="newsletterEmail"
+                        required
+                      />
+                      <button
+                        class="btn-email"
+                        type="submit"
+                        aria-label="Subscribe"
+                      >
+                        <i class="fa-solid fa-paper-plane"></i>
+                      </button>
+                    </form>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Copyright 2026 © Sterling Multi Technologies Limited</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- JavaScript load order: Bootstrap, AOS, Vue, then our app.js -->
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>
