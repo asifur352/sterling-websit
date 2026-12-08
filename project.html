@@ -142,10 +142,11 @@
       }
 
       /* ===== Footer Section ===== */
+  /* ===== Footer Section ===== */
       .footer-widgets {
         background: #172536;
         color: #cbd3dc;
-        padding: 55px 0 45px;
+        padding: 11px 0 10px;
         width: 100%;
       }
 
@@ -154,7 +155,9 @@
         margin: 0 auto;
         padding: 0 15px;
       }
-
+.main-footer{
+  padding-top: 100px;
+}
       /* Footer Columns */
       .footer-widgets .widget {
         padding: 0 25px;
@@ -216,7 +219,7 @@
       /* Responsive */
       @media (max-width: 991px) {
         .footer-widgets {
-          padding: 45px 0 30px;
+          padding: 25px 0 20px;
         }
 
         .footer-widgets .widget {
@@ -257,8 +260,7 @@
       .copyright-area {
         background: #101c2a;
         color: #cbd3dc;
-        padding: 18px 0;
-        font-size: 14px;
+        font-size: 11px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
       }
 
@@ -296,6 +298,163 @@
           margin-top: 5px;
         }
       }
+      /* ==============modal============= */
+
+      /* ================= PROJECT MODAL ================= */
+
+      .project-card {
+        cursor: pointer;
+        border: 1px solid #edf0f4;
+      }
+
+      .project-modal .modal-content {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-modal .modal-header {
+        background: #f7f9fc;
+        padding: 20px 25px;
+        border-bottom: 1px solid #e9edf2;
+      }
+
+      .project-modal .modal-title {
+        color: #172b43;
+        font-size: 21px;
+        font-weight: 700;
+      }
+
+      .project-modal .btn-close {
+        box-shadow: none;
+      }
+
+      .project-modal .modal-body {
+        padding: 28px;
+      }
+
+      .project-modal-image {
+        background: #f6f8fb;
+        border-radius: 12px;
+        overflow: hidden;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .project-modal-image img {
+        width: 100%;
+        max-height: 340px;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .project-category {
+        display: inline-block;
+        background: #eaf2ff;
+        color: #1769aa;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 15px;
+        border-radius: 30px;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .project-modal-title {
+        color: #172b43;
+        font-size: 25px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 15px;
+      }
+
+      .project-modal-heading {
+        color: #172b43;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 22px 0 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e6a800;
+        display: inline-block;
+      }
+
+      .project-modal-description {
+        color: #687384;
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 15px;
+      }
+
+      .project-feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .project-feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #526071;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 10px;
+      }
+
+      .project-feature-list i {
+        color: #159b72;
+        font-size: 17px;
+        margin-top: 3px;
+      }
+
+      .project-modal .modal-footer {
+        padding: 18px 28px;
+        background: #f7f9fc;
+        border-top: 1px solid #e9edf2;
+      }
+
+      .project-inquiry-btn {
+        background: #e6a800;
+        color: #172536;
+        border: none;
+        border-radius: 5px;
+        padding: 11px 24px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .project-inquiry-btn:hover {
+        background: #172536;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 767px) {
+        .project-modal .modal-body {
+          padding: 18px;
+        }
+
+        .project-modal-title {
+          font-size: 20px;
+        }
+
+        .project-modal .modal-header {
+          padding: 16px;
+        }
+
+        .project-modal .modal-footer {
+          padding: 15px;
+        }
+
+        .project-modal-image img {
+          max-height: 240px;
+        }
+      }
     </style>
   </head>
 
@@ -311,24 +470,27 @@
                 v-for="(product, index) in products"
                 :key="product.title"
               >
-                <div class="product-card">
-                  <!-- Product Image -->
+                <div
+                  class="product-card"
+                  @click="openProject(product)"
+                  role="button"
+                  tabindex="0"
+                  @keydown.enter="openProject(product)"
+                  @keydown.space.prevent="openProject(product)"
+                >
+                  <!-- Project Image -->
                   <div class="product-image">
-                    <a :href="product.link">
-                      <img
-                        :src="product.image"
-                        :alt="product.title"
-                        class="img-fluid"
-                        loading="lazy"
-                      />
-                    </a>
+                    <img
+                      :src="product.image"
+                      :alt="product.title"
+                      class="img-fluid"
+                      loading="lazy"
+                    />
                   </div>
 
-                  <!-- Product Title -->
+                  <!-- Project Title -->
                   <div class="product-info text-center">
-                    <h3>
-                      <a :href="product.link"> {{ product.title }} </a>
-                    </h3>
+                    <h3>{{ product.title }}</h3>
                   </div>
                 </div>
               </div>
@@ -336,7 +498,106 @@
           </div>
         </div>
       </section>
+      <div
+        class="modal fade project-modal"
+        id="projectModal"
+        tabindex="-1"
+        aria-labelledby="projectModalLabel"
+        aria-hidden="true"
+      >
+        <div
+          class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
+        >
+          <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+              <h5 class="modal-title" id="projectModalLabel">
+                Project Details
+              </h5>
 
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body" v-if="selectedProject">
+              <div class="row g-4">
+                <!-- Project Image -->
+                <div class="col-lg-5">
+                  <div class="project-modal-image">
+                    <img
+                      :src="selectedProject.image"
+                      :alt="selectedProject.title"
+                    />
+                  </div>
+                </div>
+
+                <!-- Project Information -->
+                <div class="col-lg-7">
+                  <span class="project-category">
+                    {{ selectedProject.category }}
+                  </span>
+
+                  <h2 class="project-modal-title">
+                    {{ selectedProject.title }}
+                  </h2>
+
+                  <!-- Overview -->
+                  <h4 class="project-modal-heading">Project Overview</h4>
+
+                  <p class="project-modal-description">
+                    {{ selectedProject.description }}
+                  </p>
+
+                  <!-- Key Features -->
+                  <h4 class="project-modal-heading">Key Features</h4>
+
+                  <ul class="project-feature-list">
+                    <li
+                      v-for="(feature, index) in selectedProject.features"
+                      :key="index"
+                    >
+                      <i class="bi bi-check-circle-fill"></i>
+
+                      <span>{{ feature }}</span>
+                    </li>
+                  </ul>
+
+                  <!-- Project Scope -->
+                  <h4 class="project-modal-heading">Project Scope</h4>
+
+                  <p class="project-modal-description">
+                    {{ selectedProject.scope }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+
+              <a
+                href="mailto:info@sterlingmultitech.com?subject=Project%20Inquiry"
+                class="project-inquiry-btn"
+              >
+                <i class="bi bi-envelope-fill me-1"></i>
+                Request for Inquiry
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- ================= FOOTER ================= -->
 
       <footer class="main-footer">
@@ -414,49 +675,136 @@
         <i class="bi bi-chevron-up"></i>
       </button>
     </div>
+    <!-- =====================modal==================== -->
+
+    <!-- ================= PROJECT DETAILS MODAL ================= -->
 
     <!-- Bootstrap JS -->
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Vue 3 -->
-
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
     <script>
-      const { createApp, ref } = Vue;
+      const { createApp, ref, nextTick } = Vue;
 
       createApp({
         setup() {
+          // ================= PROJECT DATA =================
+
           const products = ref([
             {
               title: "Food Testing Lab",
-              image:"./assets/images/Food-Testing-Lab-280x280.jpg"
-               
-              
+
+              image: "./assets/images/Food-Testing-Lab-280x280.jpg",
+
+              category: "Turnkey Lab & Projects",
+
+              description:
+                "A modern food testing laboratory designed to support food quality assessment, safety analysis and laboratory testing activities. The project focuses on providing an organized laboratory environment with appropriate testing facilities and equipment.",
+
+              features: [
+                "Modern food testing laboratory setup.",
+                "Facilities for food quality and safety analysis.",
+                "Organized laboratory workspace.",
+                "Suitable laboratory equipment and testing facilities.",
+                "Support for reliable laboratory testing activities.",
+              ],
+
+              scope:
+                "Laboratory planning, equipment integration and turnkey laboratory development based on project requirements.",
             },
+
             {
               title: "Geospatial and GIS Project Experience",
+
               image:
                 "./assets/images/GeospatialandGISProjectExperience-280x280.jpg",
-              link: "https://sterlingmultitech.com/product/turnkey-lab-projects/geospatial-and-gis-project-experience/",
+
+              category: "Turnkey Lab & Projects",
+
+              description:
+                "Geospatial and Geographic Information System (GIS) projects focus on collecting, managing, analyzing and visualizing location-based data. These solutions support mapping, spatial analysis and informed decision-making.",
+
+              features: [
+                "Geospatial data management.",
+                "Geographic Information System (GIS) solutions.",
+                "Spatial data visualization and mapping.",
+                "Location-based data analysis.",
+                "Support for geospatial project applications.",
+              ],
+
+              scope:
+                "Geospatial solution planning, GIS implementation, spatial data management and project-specific technical support.",
             },
+
             {
               title: "Radar Tank Gauging System",
-              image:
-                "./assets/images/Radar-Tank-Gauging-System-280x280.jpg",
-              link: "https://sterlingmultitech.com/product/turnkey-lab-projects/radartankgaugingsystem/",
+
+              image: "./assets/images/Capture-1-280x280.jpg",
+
+              category: "Turnkey Lab & Projects",
+
+              description:
+                "Radar Tank Gauging Systems are designed for monitoring liquid levels in industrial storage tanks. These systems support tank inventory monitoring and help improve operational visibility in industrial facilities.",
+
+              features: [
+                "Radar-based tank level measurement.",
+                "Industrial storage tank monitoring.",
+                "Support for tank inventory management.",
+                "Continuous level monitoring capabilities.",
+                "Improved operational visibility.",
+              ],
+
+              scope:
+                "Tank gauging solution planning, system integration and implementation according to industrial project requirements.",
             },
+
             {
               title: "Khulna Essential Latex Plant (KELP)",
-              image:
-                "./assets/images/Khulna-Essential-Latex-Plant-KELP-280x280.jpg",
-              link: "https://sterlingmultitech.com/product/turnkey-lab-projects/khulna-essential-latex-plant-kelp/",
+
+              image: "./assets/images/edcl3-1-280x280.jpg",
+
+              category: "Turnkey Lab & Projects",
+
+              description:
+                "Khulna Essential Latex Plant (KELP) is an industrial project associated with latex processing and plant facilities. The project represents an industrial infrastructure and plant development initiative.",
+
+              features: [
+                "Industrial plant project development.",
+                "Latex processing-related facilities.",
+                "Plant infrastructure and equipment integration.",
+                "Project-oriented technical coordination.",
+                "Industrial operational support.",
+              ],
+
+              scope:
+                "Industrial project coordination, plant-related infrastructure and technical implementation based on the project requirements.",
             },
           ]);
 
+          // ================= MODAL DATA =================
+
+          const selectedProject = ref(null);
+
+          // ================= OPEN PROJECT MODAL =================
+
+          const openProject = async (project) => {
+            selectedProject.value = project;
+
+            await nextTick();
+
+            const modalElement = document.getElementById("projectModal");
+
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+            modal.show();
+          };
+
           return {
             products,
+            selectedProject,
+            openProject,
           };
         },
       }).mount("#app");
