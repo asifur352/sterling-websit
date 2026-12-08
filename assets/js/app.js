@@ -11,11 +11,23 @@ createApp({
       { label: "Contact", link: "#contacts" },
     ]);
     const goToProducts = () => {
-    window.location.href = "./product.html";
-};
+      window.location.href = "./product.html";
+    };
     const goTocompany = () => {
-    window.location.href = "./company.html";
-};
+      window.location.href = "./company.html";
+    };
+    const selectedEvent = ref(null);
+
+    const openEvent = (event) => {
+      selectedEvent.value = event;
+
+      nextTick(() => {
+        const modalElement = document.getElementById("eventModal");
+
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        modal.show();
+      });
+    };
     const slides = ref([
       {
         image: "Fingerprint-Scanner-Banner.jpg",
@@ -57,7 +69,7 @@ createApp({
         animation: "fade-up",
         description:
           "Our Medical Equipment category offers a comprehensive range of reliable, high-quality products designed to support accurate diagnosis, effective treatment, and daily patient care across healthcare settings.",
-        },
+      },
       {
         title: "Laboratory",
         image: "Lab-Equipment-1.jpg",
@@ -160,6 +172,8 @@ createApp({
         link: "#",
         description:
           "The 3U CubeSat Bus contains the core flight-proven subsystems and offers advanced capabilities in a [...]",
+        modalDescription:
+          "The 3U CubeSat Bus contains the core flight-proven subsystems and offers advanced capabilities in a mid-sized package. With precise Attitude Determination and Control, high-end communications architecture increased electrical power and a robust Command & Data Handling System – the 3-Unit is the CubeSat platform of choice for more complex missions such as maritime safety & vessel tracking (AIS), air traffic monitoring (ADS-B), Signals Intelligence (SIGINT), Internet-of-Things services (IoT), Earth Observation (EO) and Science Experiments. After successful training, the certificates were awarded by Pro VC of Bangladesh Aviation & Aero-nautical University among the participants on 02.10.2024.",
       },
       {
         title:
@@ -170,6 +184,8 @@ createApp({
         link: "#",
         description:
           "At Handwriting Department of CID, Bangladesh Police, a 7-days training session on the VSC8000/HS System [...]",
+        modalDescription:
+          "At Handwriting Department of CID, Bangladesh Police, a 7-days training session on the VSC8000/HS System has been commenced from 02.09.2024 to 10.09.2024. The training is provided to the CID police personnel, conducted by our certified expert trainer. The whole training session is being organized by the dedicated team of Sterling Multi Technologies, Ltd. During the training session DIG Forensic, SS Forensic, and ASP Forensic visited the session to see the product and its latest features with functionalities.",
       },
       {
         title: "CID, Bangladesh Police Training ",
@@ -179,6 +195,8 @@ createApp({
         link: "#",
         description:
           "At CID, Bangladesh Police, a two weeks training session on the Automatic Fingerprint Identification System [...] ",
+        modalDescription:
+          "At CID, Bangladesh Police, a two weeks training session on the Automatic Fingerprint Identification System -AFIS- has been commenced since 26.02.18. The training is provided to the CID police personnel, conducted by three expert trainers from the reputed company Papillon, Russia. The whole training session is being organized by the dedicated team of Sterling Multi Technologies, Ltd.",
       },
       {
         title:
@@ -189,6 +207,20 @@ createApp({
         link: "#",
         description:
           "The three-day training was held from 24.09.2024 to 26.09.2024, in the conference room (Theory part) [...]",
+        modalDescription: `
+                The three-day training program was held from September 24 to September 26, 2024, at the conference room (theory sessions) and Document Analysis Center (DAC) of the Immigration Department at Special Branch Headquarters.
+
+                The main objectives of the training were to:
+
+                • Introduce participants to the supplied tools and equipment.
+                • Provide practical knowledge of operating the equipment to examine questioned documents, identify security features, and verify their authenticity.
+
+                The training was attended by leading immigration officers and master trainers from the Immigration Department of Hazrat Shahjalal International Airport (HSIA).
+
+                Through this training, participants gained a better understanding of security features in questioned documents and learned how to prioritize their responsibilities as frontline officers. The use of this advanced equipment is expected to improve document authentication efficiency and strengthen document analysis capabilities in detecting fraudulent documents.
+
+                The training program was designed and conducted by a certified trainer specializing in Questioned Document Examination Systems.
+                `,
       },
       {
         title: "Second phase administrator training at CID Bangladesh",
@@ -199,6 +231,13 @@ createApp({
         link: "#",
         description:
           "The three-day training was held from 24.09.2024 to 26.09.2024, in the conference room (Theory part) [...]",
+        modalDescription: `
+At CID, Bangladesh Police, the second phase of the Administrator Training Program on the Automatic Fingerprint Identification System (AFIS) commenced on May 7 and continued until May 13, 2018.
+
+The training was provided to CID police personnel and conducted by an expert trainer from Papillon, a reputed technology company based in Russia.
+
+The entire training session was organized by the dedicated team of Sterling Multi Technologies Ltd., ensuring effective knowledge transfer and practical guidance on AFIS administration and system operations.
+`,
       },
       {
         title: "Simulation Process on Total Solution of Diamond Aircraft",
@@ -208,6 +247,13 @@ createApp({
         link: "#",
         description:
           "At Army Aviation Group, Bangladesh Army, a one week simulation process on total solution of [...]",
+        modalDescription: `
+At the Army Aviation Group, Bangladesh Army, a one-week simulation program on the complete Diamond Aircraft solution, based on hardware and software integration, commenced on February 26, 2018.
+
+The simulation was conducted by two expert engineers from Germany and Austria, who provided technical guidance and practical insights into the integrated aircraft solution.
+
+The entire simulation program was organized by the dedicated team of Sterling Multi Technologies Ltd., ensuring effective coordination and technical support throughout the process.
+`,
       },
       {
         title: "Denyo Generator",
@@ -217,6 +263,7 @@ createApp({
         link: "#",
         description:
           "Denyo is a leading company in outdoor power sources such as generators, … Ended December [...]",
+        modalDescription: `Denyo is a leading company in outdoor power sources such as generators, … Ended December 31, 2017 (Based on Japanese GAAP)`,
       },
       {
         title:
@@ -228,6 +275,13 @@ createApp({
         link: "#",
         description:
           "We are glad to inform you that on 01-03-2018 a demonstration session on Picture Archiving [...]",
+        modalDescription: `
+We are pleased to announce that a demonstration session on the Picture Archiving and Communication System (PACS) for radiologists and radiographers was held on March 1, 2018, at Room No. 347 of the National Institute of Neurosciences and Hospital (NINS).
+
+The venue was equipped with all the necessary supporting facilities. With the assistance of Japanese team members, a demonstration test scenario was also presented to showcase the system's capabilities and practical applications.
+
+The entire demonstration session was organized by the dedicated team members of Sterling Multi Technologies Ltd., ensuring effective coordination and technical support throughout the event.
+`,
       },
 
       {
@@ -238,6 +292,13 @@ createApp({
         link: "#",
         description:
           "At Handwriting Department of CID, Bangladesh Police, a two weeks training session on the VSC8000 [...]",
+        modalDescription: `
+A two-week training program on the VSC8000 System commenced on July 15, 2018, at the Handwriting Department of CID, Bangladesh Police.
+
+The training was provided to CID police personnel and conducted by an expert trainer from Foster + Freeman Ltd., UK, a renowned company specializing in forensic examination technology.
+
+The entire training program was organized by the dedicated team of Sterling Multi Technologies Ltd., ensuring effective coordination, technical guidance, and practical knowledge transfer throughout the sessions.
+`,
       },
     ]);
     const socialLinks = ref([
@@ -346,14 +407,14 @@ createApp({
       }, 1200);
     };
     const openProductCategory = (product) => {
-  const url = new URL("./product.html", window.location.href);
+      const url = new URL("./product.html", window.location.href);
 
-  url.searchParams.set("cat", product.title);
-  url.searchParams.set("description", product.description);
-  url.searchParams.set("image", product.image);
+      url.searchParams.set("cat", product.title);
+      url.searchParams.set("description", product.description);
+      url.searchParams.set("image", product.image);
 
-  window.location.href = url.toString();
-};
+      window.location.href = url.toString();
+    };
     return {
       menus,
       slides,
@@ -376,15 +437,15 @@ createApp({
       goToProducts,
       subscribeNewsletter,
       products,
-  openProductCategory,
-  goTocompany,
-
+      openProductCategory,
+      goTocompany,
+      selectedEvent,
+      openEvent,
     };
   },
 }).mount("#app");
 // Common Navbar Load
 document.addEventListener("DOMContentLoaded", async function () {
-
   try {
     // Load Navbar
     const response = await fetch("./navbar.html");
@@ -400,7 +461,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const doc = parser.parseFromString(data, "text/html");
 
     // Load Navbar CSS
-    doc.querySelectorAll("style").forEach(style => {
+    doc.querySelectorAll("style").forEach((style) => {
       document.head.appendChild(style.cloneNode(true));
     });
 
@@ -419,9 +480,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const navLinks = navbar.querySelector("#navLinks");
 
     if (toggler && navLinks) {
-
       toggler.addEventListener("click", function () {
-
         const isOpen = navLinks.classList.toggle("show");
 
         toggler.setAttribute("aria-expanded", isOpen);
@@ -429,9 +488,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         toggler.innerHTML = isOpen
           ? '<i class="bi bi-x-lg"></i>'
           : '<i class="bi bi-list"></i>';
-
       });
-
     }
 
     // Search Toggle
@@ -441,23 +498,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     const searchForm = navbar.querySelector("#navbarSearchForm");
 
     if (searchToggle && searchBox) {
-
       searchToggle.addEventListener("click", function () {
-
         const isOpen = searchBox.classList.toggle("show");
 
         searchToggle.setAttribute("aria-expanded", isOpen);
 
         if (isOpen) searchInput.focus();
-
       });
-
     }
 
     if (searchForm && searchInput) {
-
       searchForm.addEventListener("submit", function (e) {
-
         e.preventDefault();
 
         const query = searchInput.value.trim();
@@ -465,18 +516,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (query) {
           window.open(
             "https://www.google.com/search?q=" + encodeURIComponent(query),
-            "_blank"
+            "_blank",
           );
         }
-
       });
-
     }
 
     console.log("Navbar loaded successfully!");
-
   } catch (error) {
     console.error("Navbar Error:", error);
   }
-
 });
