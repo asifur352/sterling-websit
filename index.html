@@ -20,7 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./assets/css/style.css"/>
+    <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
 
   <body>
@@ -66,9 +66,7 @@
               <div class="image-overlay">
                 <div class="h-100">
                   <div class="content-box">
-                    <h2 data-aos="fade-up" data-aos-delay="200">
-                      {{ slide.title }}
-                    </h2>
+                    <h2 data-aos-delay="200">{{ slide.title }}</h2>
                   </div>
                 </div>
               </div>
@@ -527,7 +525,10 @@
                   :alt="event.title"
                 />
                 <div class="appeals-item-content">
-                  <a :href="event.link">
+                  <!-- <a :href="event.link" @click.prevent="openEvent(event)">
+                    <h4>{{ event.title }}</h4>
+                  </a> -->
+                  <a href="#" @click.prevent="openEvent(event)">
                     <h4>{{ event.title }}</h4>
                   </a>
                   <span class="tag">{{ event.date }}</span>
@@ -538,6 +539,33 @@
           </div>
         </div>
       </section>
+      <!-- ==============modeal======================== -->
+      <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-slideout">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">{{ selectedEvent?.title }}</h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+              ></button>
+            </div>
+
+            <div class="modal-body" v-if="selectedEvent">
+              <img
+                :src="`./assets/images/${selectedEvent.image}`"
+                :alt="selectedEvent.title"
+                class="img-fluid w-100 mb-3"
+              />
+
+              <span class="tag">{{ selectedEvent.date }}</span>
+
+              <p class="mt-3"> {{ selectedEvent.modalDescription }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- ========== CONTACT ========== -->
       <section class="contact" id="contacts">
         <!-- Floating background shapes -->
