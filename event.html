@@ -19,332 +19,335 @@
   </head>
   <style>
     /* ===== Our Clients Section ===== */
-/* ===== Current Appeals */
-.current-appeals {
-  padding: 60px 0;
-  background: #f7f9fc;
-}
-
-.current-appeals .section-title {
-  text-align: center;
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: #0b2a4a;
-  margin-bottom: 50px;
-  position: relative;
-}
-
-/* Title er niche choto line */
-.current-appeals .section-title::after {
-  content: "";
-  display: block;
-  width: 70px;
-  height: 4px;
-  margin: 14px auto 0;
-  border-radius: 2px;
-  background: linear-gradient(to right, #0b5ed7, #00a3b4);
-}
-
-/* Equal height: column gulo flex hobe */
-.current-appeals .row > [class*="col-"] {
-  display: flex;
-}
-
-/* Card */
-.appeals-item {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.appeals-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
-}
-
-/* Image: sob card-e same size */
-.appeals-item img {
-  width: 100%;
-  height: 315px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.appeals-item:hover img {
-  transform: scale(1.06);
-}
-
-/* Image zoom card er baire jabe na */
-.appeals-item {
-  isolation: isolate;
-}
-
-/* Content: baki jayga nijei nebe */
-.appeals-item-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 22px;
-}
-
-.appeals-item-content a {
-  text-decoration: none;
-}
-
-.appeals-item-content h4 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #0b2a4a;
-  margin: 0 0 12px;
-  transition: color 0.3s ease;
-  /* Max 2 line, tarpor ... */
-  display: -webkit-box;
-
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: calc(1.4em * 2);
-}
-
-.appeals-item-content a:hover h4 {
-  color: #0b5ed7;
-}
-
-/* Date tag */
-.appeals-item-content .tag {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 4px 12px;
-  margin-bottom: 14px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #0b5ed7;
-  background: #e8f0fe;
-  border-radius: 20px;
-}
-
-/* Description: max 3 line */
-.appeals-item-content p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #5a6675;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Mobile */
-@media (max-width: 767px) {
-  .current-appeals {
-    padding: 50px 0;
-  }
-
-  .current-appeals .section-title {
-    font-size: 1.7rem;
-    margin-bottom: 35px;
-  }
-
-  .appeals-item img {
-    height: 190px;
-  }
-}
-    /* ===== Footer Section ===== */
-    .footer-widgets {
-      background: #172536;
-      color: #cbd3dc;
-      padding: 55px 0 45px;
-      width: 100%;
+    /* ===== Current Appeals */
+    .current-appeals {
+      padding: 60px 0;
+      background: #f7f9fc;
     }
 
-    .footer-widgets .row {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 15px;
-    }
-
-    /* Footer Columns */
-    .footer-widgets .widget {
-      padding: 0 25px;
-      margin-bottom: 20px;
-    }
-
-    /* Footer Heading */
-    .footer-widgets h3 {
-      color: #ffffff;
-      font-size: 21px;
+    .current-appeals .section-title {
+      text-align: center;
+      font-size: 2.2rem;
       font-weight: 700;
-      margin-bottom: 22px;
+      color: #0b2a4a;
+      margin-bottom: 50px;
       position: relative;
-      padding-bottom: 12px;
-      text-transform: capitalize;
     }
 
-    .footer-widgets h3::after {
+    /* Title er niche choto line */
+    .current-appeals .section-title::after {
       content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 45px;
-      height: 3px;
-      background: #e6a800;
-      transition: width 0.3s ease;
-    }
-
-    .footer-widgets .widget:hover h3::after {
+      display: block;
       width: 70px;
+      height: 4px;
+      margin: 14px auto 0;
+      border-radius: 2px;
+      background: linear-gradient(to right, #0b5ed7, #00a3b4);
     }
 
-    /* Footer Text */
-    .footer-widgets .textwidget {
-      color: #cbd3dc;
-      font-size: 14px;
-      line-height: 2;
+    /* Equal height: column gulo flex hobe */
+    .current-appeals .row > [class*="col-"] {
+      display: flex;
     }
 
-    .footer-widgets p {
-      color: #cbd3dc;
-      font-size: 14px;
-      line-height: 1.9;
-      margin-bottom: 0;
+    /* Card */
+    .appeals-item {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
     }
 
-    /* Footer Links */
-    .footer-widgets a {
-      color: #cbd3dc;
+    .appeals-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Image: sob card-e same size */
+    .appeals-item img {
+      width: 100%;
+      height: 315px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .appeals-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Image zoom card er baire jabe na */
+    .appeals-item {
+      isolation: isolate;
+    }
+
+    /* Content: baki jayga nijei nebe */
+    .appeals-item-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px;
+    }
+
+    .appeals-item-content a {
       text-decoration: none;
-      transition: all 0.3s ease;
     }
 
-    .footer-widgets a:hover {
-      color: #e6a800;
-      padding-left: 5px;
-    }
-
-    /* Responsive */
-    @media (max-width: 991px) {
-      .footer-widgets {
-        padding: 45px 0 30px;
-      }
-
-      .footer-widgets .widget {
-        padding: 0 15px;
-      }
-    }
-
-    @media (max-width: 767px) {
-      .footer-widgets .row {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .footer-widgets .widget {
-        width: 100%;
-        padding: 0 15px;
-        margin-bottom: 30px;
-      }
-
-      .footer-widgets h3 {
-        font-size: 19px;
-        margin-bottom: 15px;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .footer-widgets {
-        padding: 35px 0 20px;
-      }
-
-      .footer-widgets .textwidget,
-      .footer-widgets p {
-        font-size: 13px;
-      }
-    }
-
-    /* ===== Copyright Area ===== */
-    .copyright-area {
-      background: #101c2a;
-      color: #cbd3dc;
-      padding: 18px 0;
-      font-size: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .copyright-area .row {
-      min-height: 35px;
-    }
-
-    .copyright-area strong {
-      color: #ffffff;
+    .appeals-item-content h4 {
+      font-size: 1.15rem;
       font-weight: 600;
+      line-height: 1.4;
+      color: #0b2a4a;
+      margin: 0 0 12px;
+      transition: color 0.3s ease;
+      /* Max 2 line, tarpor ... */
+      display: -webkit-box;
+
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: calc(1.4em * 2);
     }
 
-    .copyright-right {
-      color: #e6a800;
+    .appeals-item-content a:hover h4 {
+      color: #0b5ed7;
+    }
+
+    /* Date tag */
+    .appeals-item-content .tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
       font-weight: 500;
-      transition: all 0.3s ease;
-      cursor: pointer;
+      color: #0b5ed7;
+      background: #e8f0fe;
+      border-radius: 20px;
     }
 
-    .copyright-right:hover {
-      color: #ffffff;
+    /* Description: max 3 line */
+    .appeals-item-content p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #5a6675;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    /* Responsive */
+    /* Mobile */
     @media (max-width: 767px) {
+      .current-appeals {
+        padding: 50px 0;
+      }
+
+      .current-appeals .section-title {
+        font-size: 1.7rem;
+        margin-bottom: 35px;
+      }
+
+      .appeals-item img {
+        height: 190px;
+      }
+    }
+    /* ===== Footer Section ===== */
+    /* ===== Footer Section ===== */
+      .footer-widgets {
+        background: #172536;
+        color: #cbd3dc;
+        padding: 11px 0 10px;
+        width: 100%;
+      }
+
+      .footer-widgets .row {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Footer Columns */
+      .footer-widgets .widget {
+        padding: 0 25px;
+        margin-bottom: 20px;
+      }
+
+      /* Footer Heading */
+      .footer-widgets h3 {
+        color: #ffffff;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 22px;
+        position: relative;
+        padding-bottom: 12px;
+        text-transform: capitalize;
+      }
+
+      .footer-widgets h3::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 45px;
+        height: 3px;
+        background: #e6a800;
+        transition: width 0.3s ease;
+      }
+
+      .footer-widgets .widget:hover h3::after {
+        width: 70px;
+      }
+
+      /* Footer Text */
+      .footer-widgets .textwidget {
+        color: #cbd3dc;
+        font-size: 14px;
+        line-height: 2;
+      }
+
+      .footer-widgets p {
+        color: #cbd3dc;
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 0;
+      }
+
+      /* Footer Links */
+      .footer-widgets a {
+        color: #cbd3dc;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-widgets a:hover {
+        color: #e6a800;
+        padding-left: 5px;
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+        .footer-widgets {
+          padding: 45px 0 30px;
+        }
+
+        .footer-widgets .widget {
+          padding: 0 15px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .footer-widgets .row {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .footer-widgets .widget {
+          width: 100%;
+          padding: 0 15px;
+          margin-bottom: 30px;
+        }
+
+        .footer-widgets h3 {
+          font-size: 19px;
+          margin-bottom: 15px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .footer-widgets {
+          padding: 35px 0 20px;
+        }
+
+        .footer-widgets .textwidget,
+        .footer-widgets p {
+          font-size: 13px;
+        }
+      }
+
+      /* ===== Copyright Area ===== */
       .copyright-area {
-        text-align: center;
-        padding: 15px 10px;
-        font-size: 13px;
-        line-height: 1.8;
+        background: #101c2a;
+        color: #cbd3dc;
+        font-size: 11px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .copyright-area .row {
+        min-height: 35px;
+      }
+
+      .copyright-area strong {
+        color: #ffffff;
+        font-weight: 600;
       }
 
       .copyright-right {
-        text-align: center !important;
-        margin-top: 5px;
+        color: #e6a800;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
       }
-    }
+
+      .copyright-right:hover {
+        color: #ffffff;
+      }
+
+      /* Responsive */
+      @media (max-width: 767px) {
+        .copyright-area {
+          text-align: center;
+          padding: 15px 10px;
+          font-size: 13px;
+          line-height: 1.8;
+        }
+
+        .copyright-right {
+          text-align: center !important;
+          margin-top: 5px;
+        }
+      }
   </style>
   <body>
-<div id="app">
-        <!-- Navbar Load Here -->
-    <div id="navbar"></div>
+    <div id="app">
+      <!-- Navbar Load Here -->
+      <div id="navbar"></div>
 
-    <section class="current-appeals" id="events">
-      <div class="container">
-        <h2 class="section-title">News and Events</h2>
-      </div>
-      <div class="container">
-        <div class="row g-4">
-          <div
-            class="col-sm-12 col-md-6 col-lg-4"
-            v-for="(event, index) in events"
-            :key="index"
-          >
-            <div class="appeals-item" :data-aos="event.animation">
-              <img :src="`./assets/images/${event.image}`" :alt="event.title" />
-              <div class="appeals-item-content">
-                <a :href="event.link">
-                  <h4>{{ event.title }}</h4>
-                </a>
-                <span class="tag">{{ event.date }}</span>
-                <p>{{ event.description }}</p>
+      <section class="current-appeals" id="events">
+        <div class="container">
+          <h2 class="section-title">News and Events</h2>
+        </div>
+        <div class="container">
+          <div class="row g-4">
+            <div
+              class="col-sm-12 col-md-6 col-lg-4"
+              v-for="(event, index) in events"
+              :key="index"
+            >
+              <div class="appeals-item" :data-aos="event.animation">
+                <img
+                  :src="`./assets/images/${event.image}`"
+                  :alt="event.title"
+                />
+                <div class="appeals-item-content">
+                  <a :href="event.link">
+                    <h4>{{ event.title }}</h4>
+                  </a>
+                  <span class="tag">{{ event.date }}</span>
+                  <p>{{ event.description }}</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-          <footer class="main-footer">
+      </section>
+      <footer class="main-footer">
         <div class="footer-widgets">
           <div class="container">
             <div class="row g-4">
@@ -406,7 +409,7 @@
           </div>
         </div>
       </footer>
-</div>
+    </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -414,189 +417,189 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <!-- Navbar Fetch -->
 
-<script>
-  const { createApp, ref } = Vue;
+    <script>
+      const { createApp, ref } = Vue;
 
-  createApp({
-    setup() {
-      const events = ref([
-        {
-          title: "Certificate Award Ceremony – System Design, Satellite Integration and Test on 3U Cubesat",
-          date: "October 4, 2024",
-          image: "Certificate-Award-Ceremony--510x392.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "The 3U CubeSat Bus contains the core flight-proven subsystems and offers advanced capabilities in a [...]",
+      createApp({
+        setup() {
+          const events = ref([
+            {
+              title:
+                "Certificate Award Ceremony – System Design, Satellite Integration and Test on 3U Cubesat",
+              date: "October 4, 2024",
+              image: "Certificate-Award-Ceremony--510x392.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "The 3U CubeSat Bus contains the core flight-proven subsystems and offers advanced capabilities in a [...]",
+            },
+            {
+              title:
+                "Training on the Currency and Questioned Document Examination System",
+              date: "October 27, 2024",
+              image: "CIT-Training-510x392.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "At Handwriting Department of CID, Bangladesh Police, a 7-days training session on the VSC8000/HS System [...]",
+            },
+            {
+              title: "CID, Bangladesh Police Training",
+              date: "July 27, 2025",
+              image: "CID-Bangladesh-Police-Training.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "At CID, Bangladesh Police, a two weeks training session on the Automatic Fingerprint Identification System [...]",
+            },
+            {
+              title:
+                "Training on Forensic Document Examination Equipment at SB Headquarter",
+              date: "October 4, 2024",
+              image: "Training-on-Forensic-Document-Examination-equipment.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "The three-day training was held from 24.09.2024 to 26.09.2024, in the conference room (Theory part) [...]",
+            },
+            {
+              title: "Second phase administrator training at CID Bangladesh",
+              date: "May 12, 2018",
+              image:
+                "Second-phase-administrator-training-at-CID-Bangladesh-510x392.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "The three-day training was held from 24.09.2024 to 26.09.2024, in the conference room (Theory part) [...]",
+            },
+            {
+              title: "Simulation Process on Total Solution of Diamond Aircraft",
+              date: "July 27, 2025",
+              image: "Simulation-Process-on-Total-510x392.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "At Army Aviation Group, Bangladesh Army, a one week simulation process on total solution of [...]",
+            },
+            {
+              title: "Denyo Generator",
+              date: "December 31, 2017",
+              image: "Denyo-Generator.jpg",
+              animation: "fade-left",
+              link: "#",
+              description:
+                "Denyo is a leading company in outdoor power sources such as generators, … Ended December [...]",
+            },
+            {
+              title:
+                "Demonstration Session on Picture Archiving and Communication System – PACS",
+              date: "March 1, 2018",
+              image:
+                "Demonstration-Session-on-Picture-Archiving-and-Communication-System-510x392.jpg",
+              animation: "fade-up",
+              link: "#",
+              description:
+                "We are glad to inform you that on 01-03-2018 a demonstration session on Picture Archiving [...]",
+            },
+            {
+              title: "Training at CID – Bangladesh Police",
+              date: "July 21, 2018",
+              image: "Training-at-CID-Bangladesh.jpg",
+              animation: "fade-left",
+              link: "#",
+              description:
+                "At Handwriting Department of CID, Bangladesh Police, a two weeks training session on the VSC8000 [...]",
+            },
+          ]);
+
+          return { events };
         },
-        {
-          title: "Training on the Currency and Questioned Document Examination System",
-          date: "October 27, 2024",
-          image: "CIT-Training-510x392.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "At Handwriting Department of CID, Bangladesh Police, a 7-days training session on the VSC8000/HS System [...]",
-        },
-        {
-          title: "CID, Bangladesh Police Training",
-          date: "July 27, 2025",
-          image: "CID-Bangladesh-Police-Training.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "At CID, Bangladesh Police, a two weeks training session on the Automatic Fingerprint Identification System [...]",
-        },
-        {
-          title: "Training on Forensic Document Examination Equipment at SB Headquarter",
-          date: "October 4, 2024",
-          image: "Training-on-Forensic-Document-Examination-equipment.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "The three-day training was held from 24.09.2024 to 26.09.2024, in the conference room (Theory part) [...]",
-        },
-        {
-          title: "Second phase administrator training at CID Bangladesh",
-          date: "May 12, 2018",
-          image: "Second-phase-administrator-training-at-CID-Bangladesh-510x392.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "The three-day training was held from 24.09.2024 to 26.09.2024, in the conference room (Theory part) [...]",
-        },
-        {
-          title: "Simulation Process on Total Solution of Diamond Aircraft",
-          date: "July 27, 2025",
-          image: "Simulation-Process-on-Total-510x392.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "At Army Aviation Group, Bangladesh Army, a one week simulation process on total solution of [...]",
-        },
-        {
-          title: "Denyo Generator",
-          date: "December 31, 2017",
-          image: "Denyo-Generator.jpg",
-          animation: "fade-left",
-          link: "#",
-          description: "Denyo is a leading company in outdoor power sources such as generators, … Ended December [...]",
-        },
-        {
-          title: "Demonstration Session on Picture Archiving and Communication System – PACS",
-          date: "March 1, 2018",
-          image: "Demonstration-Session-on-Picture-Archiving-and-Communication-System-510x392.jpg",
-          animation: "fade-up",
-          link: "#",
-          description: "We are glad to inform you that on 01-03-2018 a demonstration session on Picture Archiving [...]",
-        },
-        {
-          title: "Training at CID – Bangladesh Police",
-          date: "July 21, 2018",
-          image: "Training-at-CID-Bangladesh.jpg",
-          animation: "fade-left",
-          link: "#",
-          description: "At Handwriting Department of CID, Bangladesh Police, a two weeks training session on the VSC8000 [...]",
-        },
-      ]);
+      }).mount("#app");
 
-      return { events };
-    },
-  }).mount("#app");
+      // Navbar Fetch
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          // Load Navbar
+          const response = await fetch("./navbar.html");
 
-  // Navbar Fetch
-document.addEventListener("DOMContentLoaded", async function () {
+          if (!response.ok) {
+            throw new Error("Navbar file not found!");
+          }
 
-  try {
-    // Load Navbar
-    const response = await fetch("./navbar.html");
+          const data = await response.text();
 
-    if (!response.ok) {
-      throw new Error("Navbar file not found!");
-    }
+          // Parse navbar.html
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(data, "text/html");
 
-    const data = await response.text();
+          // Load Navbar CSS
+          doc.querySelectorAll("style").forEach((style) => {
+            document.head.appendChild(style.cloneNode(true));
+          });
 
-    // Parse navbar.html
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(data, "text/html");
+          // Insert Navbar Header
+          const header = doc.querySelector("header");
 
-    // Load Navbar CSS
-    doc.querySelectorAll("style").forEach(style => {
-      document.head.appendChild(style.cloneNode(true));
-    });
+          if (!header) {
+            throw new Error("Navbar header not found!");
+          }
 
-    // Insert Navbar Header
-    const header = doc.querySelector("header");
+          const navbar = document.getElementById("navbar");
+          navbar.innerHTML = header.outerHTML;
 
-    if (!header) {
-      throw new Error("Navbar header not found!");
-    }
+          // Hamburger Toggle
+          const toggler = navbar.querySelector("#navToggler");
+          const navLinks = navbar.querySelector("#navLinks");
 
-    const navbar = document.getElementById("navbar");
-    navbar.innerHTML = header.outerHTML;
+          if (toggler && navLinks) {
+            toggler.addEventListener("click", function () {
+              const isOpen = navLinks.classList.toggle("show");
 
-    // Hamburger Toggle
-    const toggler = navbar.querySelector("#navToggler");
-    const navLinks = navbar.querySelector("#navLinks");
+              toggler.setAttribute("aria-expanded", isOpen);
 
-    if (toggler && navLinks) {
+              toggler.innerHTML = isOpen
+                ? '<i class="bi bi-x-lg"></i>'
+                : '<i class="bi bi-list"></i>';
+            });
+          }
 
-      toggler.addEventListener("click", function () {
+          // Search Toggle
+          const searchToggle = navbar.querySelector("#searchToggle");
+          const searchBox = navbar.querySelector("#searchBox");
+          const searchInput = navbar.querySelector("#navbarSearchInput");
+          const searchForm = navbar.querySelector("#navbarSearchForm");
 
-        const isOpen = navLinks.classList.toggle("show");
+          if (searchToggle && searchBox) {
+            searchToggle.addEventListener("click", function () {
+              const isOpen = searchBox.classList.toggle("show");
 
-        toggler.setAttribute("aria-expanded", isOpen);
+              searchToggle.setAttribute("aria-expanded", isOpen);
 
-        toggler.innerHTML = isOpen
-          ? '<i class="bi bi-x-lg"></i>'
-          : '<i class="bi bi-list"></i>';
+              if (isOpen) searchInput.focus();
+            });
+          }
 
-      });
+          if (searchForm && searchInput) {
+            searchForm.addEventListener("submit", function (e) {
+              e.preventDefault();
 
-    }
+              const query = searchInput.value.trim();
 
-    // Search Toggle
-    const searchToggle = navbar.querySelector("#searchToggle");
-    const searchBox = navbar.querySelector("#searchBox");
-    const searchInput = navbar.querySelector("#navbarSearchInput");
-    const searchForm = navbar.querySelector("#navbarSearchForm");
+              if (query) {
+                window.open(
+                  "https://www.google.com/search?q=" +
+                    encodeURIComponent(query),
+                  "_blank",
+                );
+              }
+            });
+          }
 
-    if (searchToggle && searchBox) {
-
-      searchToggle.addEventListener("click", function () {
-
-        const isOpen = searchBox.classList.toggle("show");
-
-        searchToggle.setAttribute("aria-expanded", isOpen);
-
-        if (isOpen) searchInput.focus();
-
-      });
-
-    }
-
-    if (searchForm && searchInput) {
-
-      searchForm.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        const query = searchInput.value.trim();
-
-        if (query) {
-          window.open(
-            "https://www.google.com/search?q=" + encodeURIComponent(query),
-            "_blank"
-          );
+          console.log("Navbar loaded successfully!");
+        } catch (error) {
+          console.error("Navbar Error:", error);
         }
-
       });
-
-    }
-
-    console.log("Navbar loaded successfully!");
-
-  } catch (error) {
-    console.error("Navbar Error:", error);
-  }
-
-});
-</script>
-
+    </script>
   </body>
 </html>
